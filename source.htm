@@ -1,41 +1,102 @@
-<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le dernier bloc • Levage vertical</title>
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le dernier bloc • Levage des pierres</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:30px 4%;max-width:1220px;background:#f8f6f0;color:#173c35;font:16px/1.5 system-ui}h1{font:normal clamp(33px,5vw,60px) Georgia;margin:5px 0 15px}small{font-weight:650;letter-spacing:2px;font-size:11px}button,select{cursor:pointer;background:#fffdf9;border:1px solid #c9cfc5;border-radius:8px;font:inherit;color:inherit;padding:10px 14px;max-width:100%}button:disabled{opacity:.42;cursor:default}#auto{background:#145a47;color:white;min-width:132px}button:hover{border-color:#145a47}header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}#stage{margin-top:15px;background:#eeebe2;border:1px solid #dfdacf;border-radius:12px;overflow:hidden}#scroll{overflow:auto}svg{display:block;width:100%;height:clamp(280px,44vh,540px)}#bar{background:#dedfd6;height:5px}#fill{height:5px;background:#24775e}#bottom{padding:14px 18px;background:#fffdf9}#hist{margin:10px 0;font-variant-numeric:tabular-nums}#msg{margin:12px 0 0}#note,details,footer{font-size:14px;color:#49635b}summary{cursor:pointer;font-weight:bold}details{border-top:1px solid #cacfca;padding:14px 0}a{color:#145a47}g{cursor:pointer}text{pointer-events:none;font-weight:bold}g:hover polygon{stroke:#926220}#num{margin-left:auto;font-weight:bold}#speed{margin-left:auto}input{max-width:100%}img{width:min(100%,520px)}@media(max-width:760px){body{padding:15px 3%}button,select{font-size:14px;padding:9px}#bottom{padding:10px}svg.wide{min-width:800px}#speed{margin-left:0}#num{margin:0}#sel{width:100%}}
-select{height:46px;padding:4px 8px}body{font-family:Arial,sans-serif}</style>
+select{height:46px;padding:4px 8px}body{font-family:Arial,sans-serif}#angles{display:flex;gap:4px;padding:4px;background:#e8e6dc;border-radius:12px;margin:0 0 16px}
+#angles button{flex:1;background:none;border:0;color:#46584f;font-size:15px}
+#angles button[aria-pressed=true]{background:#154f40;color:white}
+#angles strong{margin-left:6px}#trail{color:#235e92;font-weight:600;margin-top:8px}#hist{line-height:1.9;overflow-wrap:anywhere}#hist b{color:#235e92;white-space:nowrap}
+@media(max-width:600px){#angles button{padding:7px 1px;font-size:13px}#angles strong{display:block;margin:0}#num{width:100%}.row{font-size:14px}svg.wide{min-width:880px}svg{height:clamp(210px,35vh,360px)}}
+</style>
 <small>ARCHÉOLOGIE  /  GÉOMÉTRIE DES MURS INCAS</small>
 <header><h1>Le dernier bloc</h1><select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · 35 blocs, tracé simplifié</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Cusco · Hatun Rumiyoc, photographie</option></select></header>
-<div class="row"><b style="color:#146650">● Libre</b> <b style="color:#806f56">● En attente</b> <b style="color:#ae482a">● Obstacle</b><span id="num"></span></div>
+<div id="angles" role="group" aria-label="Inclinaison maximale du levage"><button data-limit="0" aria-pressed="true">Strict <strong>0°</strong></button><button data-limit="5" aria-pressed="false">Accompagné <strong>±5°</strong></button><button data-limit="15" aria-pressed="false">Oblique <strong>±15°</strong></button></div>
+<div class="row"><b style="color:#146650">● Vertical</b> <b style="color:#235e92">● Incliné</b> <b style="color:#806f56">● En attente</b> <b style="color:#ae482a">● Obstacle</b><span id="num"></span></div>
 <div id="stage"><div id="scroll"><svg id="wall" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="bar"><div id="fill"></div></div><div id="bottom">
 <div class="row"><button id="auto">▶ Démonter</button><button id="step">Lever ↑</button><button id="undo">Reposer ↓</button><button id="back">Remonter</button><button id="reset">Réinitialiser</button>
 <select id="speed" aria-label="Vitesse"><option value="1500">× 0,5</option><option selected value="750">× 1</option><option value="375">× 2</option><option value="150">× 5</option></select></div>
 <div id="msg" aria-live="polite"></div></div></div>
-<div id="hist"></div><p id="note"></p>
-<details><summary>Comment lire le résultat ?</summary><p>Touchez un bloc pour tester sa sortie. Un bloc monte seul, sans rotation ni déplacement latéral. Tout voisin dont l’intérieur surplombe une partie de son trajet doit partir avant lui. En cas d’arrêt, les blocs orange se bloquent mutuellement. « Remonter » rejoue les gestes en sens inverse.</p><p>Le calcul porte sur les silhouettes retracées à la main. Les frontières du fragment sont libres. Les contacts sans chevauchement sont admis. La profondeur, les frottements et la stabilité restent inconnus. Un blocage du dessin ne prouve ni le moulage ni l’impossibilité du levage réel.</p></details>
+<div id="trail"></div><div id="hist"></div><p id="note"></p>
+<details><summary>Comment lire le résultat ?</summary><p>Touchez un bloc pour tester sa sortie. Chaque bloc suit une droite sans rotation. Le calcul essaie la verticale puis chaque degré entier à droite et à gauche dans la limite choisie. Le mode automatique privilégie les plus petits angles disponibles. Les flèches indiquent la direction de sortie. L’orange signale les obstacles sur la trajectoire testée. Un passage entre deux degrés peut échapper au calcul. « Remonter » rejoue les gestes en sens inverse.</p><p>Le calcul porte sur les silhouettes retracées à la main. Les frontières du fragment sont libres. Les contacts sans chevauchement sont admis. La profondeur, les frottements et la stabilité restent inconnus. Un blocage du dessin ne prouve ni le moulage ni l’impossibilité du levage réel.</p></details>
 <details><summary>Relevés, sources et photographie</summary><p>Les quatre premières vues proviennent des deux pans de la figure 37 de <a href="https://doi.org/10.2307/990027">Jean-Pierre Protzen (1985), p. 181</a>. Les tracés diffèrent par le nombre de points conservés sur certains joints. Le lit 16 à 19 est extrait du grand pan.</p><p>Hatun Rumiyoc, sélection de douze silhouettes visibles. La perspective et le recadrage modifient les résultats. Numérotation locale. <a href="https://commons.wikimedia.org/wiki/File:12-Angled_Stone_(7640968610).jpg">David Stanley, 12-Angled Stone</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p><img src="PHOTOHERE" alt="Pierre aux douze angles à Cusco"><p>Autres ressources à étudier, non intégrées au modèle : <a href="https://3d.si.edu/collections/inkaroad">Smithsonian, Inka Road</a> et <a href="https://restaurosac.com/assets/brochure-laser-scanner.pdf#page=5">relevé laser Restauro</a>.</p></details>
 <details><summary>Ajouter un relevé de façade</summary><p>Charger un fichier JSON associant chaque numéro de pierre à une liste ordonnée de sommets [x,y], axe vertical orienté vers le bas. Utiliser des polygones simples sans recouvrement, avec des arêtes communes exactement superposées.</p><input type="file" id="file" accept=".json"><button id="save">Exporter le tracé</button><p id="err"></p></details>
-<footer>Vincent Lagny · Expérience de levage vertical en deux dimensions</footer>
+<footer>Vincent Lagny · Expérience de levage en deux dimensions</footer>
 <script>
 const data=DATAHERE,$=id=>document.getElementById(id);
 let done=[],D,ids,anim=null,mode=0,dist,gen=0;
-const blocks=i=>D.b[i].filter(j=>!done.includes(j));
-function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];D=data[$('sel').selectedIndex];ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;dist=h+2*w;$('wall').setAttribute('viewBox',[l-w*.022,t-h*.15,w*1.044,h*1.21].join(' '));$('wall').setAttribute('class',ids.length>12?'wide':'');$('scroll').scrollLeft=0;draw()}
-function draw(hit=null){let left=ids.filter(i=>!done.includes(i)),free=left.filter(i=>!blocks(i).length),bad=hit?blocks(hit):free.length?[]:left.filter(i=>blocks(i).some(j=>blocks(j).includes(i)));
-let svg=$('wall'),width=svg.viewBox.baseVal.width;
+let limit=0,historyAngles=[],available={},nextId;
+const label=a=>a===0?'↑ 0°':(a<0?'↖ ':'↗ ')+Math.abs(a)+'°';
+const candidates=()=>[0,...Array.from({length:limit},(_,i)=>[i+1,-1-i]).flat()];
+// Shear x by y*tan(angle), so a rising ray becomes vertical. Check entire swept path.
+function blockers(angle){
+ if(!angle)return D.b;
+ D.cache??=new Map();
+ if(D.cache.has(angle))return D.cache.get(angle);
+ const k=Math.tan(angle*Math.PI/180), edges={},b={};
+ for(const i of ids){
+  const q=D.p[i].map(([x,y])=>[x+k*y,y]);edges[i]=[];b[i]=[];
+  q.forEach(([x,y],j)=>{const [u,v]=q[(j+1)%q.length];if(Math.abs(u-x)>1e-10)edges[i].push([Math.min(x,u),Math.max(x,u),x,y,(v-y)/(u-x)])});
+ }
+ for(const i of ids)for(const j of ids)if(i!==j&&edges[i].some(([l,r,x,y,m])=>edges[j].some(([L,R,X,Y,M])=>{
+  const u=Math.max(l,L),v=Math.min(r,R);
+  return v-u>1e-7&&Math.max(y+m*(u-x)-Y-M*(u-X),y+m*(v-x)-Y-M*(v-X))>1e-6
+ })))b[i].push(j);
+ D.cache.set(angle,b);return b
+}
+function choices(left){
+ available={};nextId=undefined;
+ const remaining=new Set(left);
+ for(const a of candidates()){
+  const b=blockers(a);
+  for(const i of left)if(available[i]===undefined&&!b[i].some(j=>remaining.has(j))){available[i]=a;nextId??=i}
+ }
+ if(!limit)nextId=D.order.find(i=>remaining.has(i)&&available[i]===0)
+}
+document.querySelectorAll('#angles button').forEach(btn=>btn.onclick=()=>{
+ const n=+btn.dataset.limit;if(limit===n)return;
+ gen++;anim?.cancel();anim=null;mode=0;limit=n;
+ const cut=historyAngles.findIndex(a=>Math.abs(a)>limit);
+ if(cut>=0){done.length=cut;historyAngles.length=cut}
+ document.querySelectorAll('#angles button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ draw();if(cut>=0)$('msg').textContent='Retour au dernier retrait compatible avec cette limite. '+$('msg').textContent
+});
+function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];historyAngles=[];D=data[$('sel').selectedIndex];ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;dist=h+2*w;$('wall').setAttribute('viewBox',[l-w*.022,t-h*.15,w*1.044,h*1.21].join(' '));$('wall').setAttribute('class',ids.length>12?'wide':'');$('scroll').scrollLeft=0;draw()}
+function draw(hit=null){
+ let left=ids.filter(i=>!done.includes(i));choices(left);
+ let free=left.filter(i=>available[i]!==undefined);
+ let bad=hit?D.b[hit].filter(j=>left.includes(j)):free.length?[]:left.filter(i=>D.b[i].some(j=>left.includes(j)&&D.b[j].includes(i)));
+ let svg=$('wall'),width=svg.viewBox.baseVal.width;
 svg.innerHTML=ids.map(i=>{let p=D.p[i],x=p.map(q=>q[0]),y=p.map(q=>q[1]),cx=(Math.min(...x)+Math.max(...x))/2,cy=(Math.min(...y)+Math.max(...y))/2;
 if(ids.length===35){if(i===3)cy+=30;if(i===21)cx-=10}if(ids.length===12&&i===9)cy-=15;
-let fill=done.includes(i)?'#e5e1d7':bad.includes(i)?'#b6522a':free.includes(i)?'#15634e':hit===i?'#63503f':'#c6b99f';
+let fill=done.includes(i)?'#e5e1d7':bad.includes(i)?'#b6522a':free.includes(i)?(available[i]?'#235e92':'#15634e'):hit===i?'#63503f':'#c6b99f';
 return '<g id="b'+i+'" onclick="take('+i+')"><polygon stroke="#f8f6f0" stroke-width="'+width*.0023+'" points="'+p.join(' ')+'" fill="'+fill+'"/><text x="'+cx+'" y="'+cy+'" font-size="'+width*(ids.length>12?.017:.033)+'" dominant-baseline="central" text-anchor="middle" fill="'+(done.includes(i)?'#b2ac9e':fill==='#c6b99f'?'#24332d':'white')+'">'+i+'</text></g>'}).join('');
-$('num').textContent=done.length+' / '+ids.length+' blocs retirés';$('fill').style.width=100*done.length/ids.length+'%';$('hist').textContent=done.length?'Ordre de retrait   '+done.join(' → '):'Choisissez une pierre ou lancez le démontage.';$('msg').textContent=hit?'Le bloc '+hit+' est gêné par '+bad.join(', ')+'.':!left.length?'Démontage terminé. Vous pouvez rejouer la pose.':free.length?'Blocs libres   '+free.join(', '):'Blocage vertical. Aucune des pierres restantes ne peut sortir seule.';
-$('note').textContent=($('sel').selectedIndex===4?'Tracé photographique non rectifié. ':$('sel').selectedIndex>4?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(ids.length>12&&innerWidth<760?' Faites défiler le mur horizontalement.':'');
+$('num').textContent=done.length+' / '+ids.length+' blocs retirés';$('fill').style.width=100*done.length/ids.length+'%';$('hist').innerHTML=done.length?'Retraits &nbsp; '+done.map((i,j)=>historyAngles[j]?'<b>'+i+' '+label(historyAngles[j])+'</b>':i).join(' · '):'Choisissez une pierre ou lancez le démontage.';
+const oblique=historyAngles.filter(Boolean).length;
+$('trail').textContent=done.length?(done.length-oblique)+' à la verticale · '+oblique+' en diagonale · angle maximal utilisé '+Math.max(0,...historyAngles.map(Math.abs))+'°':'';
+$('msg').textContent=hit?'Bloc '+hit+' bloqué dans ce mode. Obstacles à la verticale : '+bad.join(', ')+'.':!left.length?'Démontage terminé. Vous pouvez rejouer la pose.':free.length?'Blocs libres   '+free.map(i=>i+(available[i]?' '+label(available[i]):'')).join('  ·  '):'Aucun retrait possible aux angles testés.'+(limit<15?' Essayez le mode '+(limit?'oblique.':'accompagné.'):'');
+$('note').textContent=($('sel').selectedIndex===4?'Tracé photographique non rectifié. ':$('sel').selectedIndex>4?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'')+(ids.length>12&&innerWidth<760?' Faites défiler le mur horizontalement.':'');
 if(mode===1&&!free.length||mode===-1&&!done.length)mode=0;
 $('auto').textContent=mode?'Ⅱ Pause':'▶ Démonter';$('auto').disabled=!mode&&!free.length;$('step').disabled=!free.length||!!mode;$('undo').disabled=$('back').disabled=!done.length||!!mode}
-async function take(i,rev=false){if(anim||i===undefined)return;let token=gen;if(rev){done.pop();draw();mode=-1*Number(mode===-1)}else if(done.includes(i))return;else if(blocks(i).length){draw(i);return}
-let el=$('b'+i),r=el.getBoundingClientRect(),box=$('scroll').getBoundingClientRect();if(r.left<box.left||r.right>box.right)$('scroll').scrollLeft+=r.left-(box.left+box.right-r.width)/2;
-let dy=($('wall').getBoundingClientRect().top-r.bottom-10)/el.getScreenCTM().d;
-let f=[{transform:'translateY(0)'},{transform:'translateY('+dy+'px)'}];
-anim=el.animate(rev?f.reverse():f,{duration:+$('speed').value,easing:'ease-in-out',fill:'forwards'});try{await anim.finished}catch{return}if(gen!==token)return;anim=null;if(!rev)done.push(i);draw();if(mode)advance()}
-function advance(){if(mode===-1)take(done.at(-1),true);else take(D.order.find(i=>!done.includes(i)))}
-$('auto').onclick=()=>{if(mode){mode=0;drawAfter();return}if(!anim){mode=1;draw();advance()}};function drawAfter(){if(!anim)draw();else $('auto').textContent='Fin du geste…'}
+async function take(i,rev=false){
+ if(anim||i===undefined||(!rev&&done.includes(i)))return;
+ if(!rev&&available[i]===undefined){draw(i);return}
+ const token=gen,a=rev?historyAngles.at(-1):available[i],el=$('b'+i);
+ el.parentNode.appendChild(el);
+ el.querySelector('polygon').setAttribute('fill',a?'#235e92':'#15634e');
+ el.querySelector('text').setAttribute('fill','white');
+ const r=el.getBoundingClientRect(),box=$('scroll').getBoundingClientRect();
+ if(r.left<box.left||r.right>box.right)$('scroll').scrollLeft+=r.left-(box.left+box.right-r.width)/2;
+ const dy=($('wall').getBoundingClientRect().top-r.bottom-10)/el.getScreenCTM().d,dx=-dy*Math.tan(a*Math.PI/180);
+ const frames=[{transform:'translate(0px,0px)'},{transform:'translate('+dx+'px,'+dy+'px)'}];
+ $('msg').textContent=(rev?'Pose':'Levage')+' du bloc '+i+'   '+label(rev?-a:a).replace('↑',rev?'↓':'↑').replace('↖',rev?'↙':'↖').replace('↗',rev?'↘':'↗');
+ anim=el.animate(rev?frames.reverse():frames,{duration:+$('speed').value,easing:'ease-in-out',fill:'forwards'});
+ try{await anim.finished}catch{return}
+ if(gen!==token)return;
+ anim=null;
+ if(rev){done.pop();historyAngles.pop()}else{done.push(i);historyAngles.push(a)}
+ draw();if(mode)advance()
+}
+function advance(){if(mode===-1)take(done.at(-1),true);else take(nextId)}
+$('auto').onclick=()=>{if(mode){mode=0;$('auto').textContent='Fin du geste…';return}if(!anim){mode=1;draw();advance()}};
 $('step').onclick=advance;$('undo').onclick=()=>take(done.at(-1),true);$('back').onclick=()=>{if(!anim){mode=-1;draw();advance()}};$('reset').onclick=init;$('sel').onchange=init;init();
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D.p)],{type:'application/json'}));a.download='facade.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('file').onchange=async e=>{try{
