@@ -12,7 +12,7 @@ with sync_playwright() as pw:
  p.wait_for_function('navigator.serviceWorker.controller')
  p.context.set_offline(True)
  p.reload()
- assert ev("document.images[0].naturalWidth")==1024
+ assert ev("document.querySelector('img[alt^=Pierre]').naturalWidth")==1024
  p.context.set_offline(False)
  p.emulate_media(reduced_motion='reduce')
  p.tap('#auto')
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
   p.set_viewport_size(dict(width=w,height=880))
   assert ev('document.documentElement.scrollWidth<=innerWidth')
  p.set_input_files('#file','exemple.json')
- p.wait_for_function('D===data[4]')
+ p.wait_for_function('D===data[5]')
  assert ev("D.order.join()===data[0].order.join()")
  counts=ev("""()=>data.map((d,index)=>{
   $('sel').selectedIndex=index;init();
@@ -61,7 +61,7 @@ with sync_playwright() as pw:
   })
  })""")
  print(counts)
- assert counts==[[11]*7,[8,8,9,9,12,35,35],[4]*7,[4,4,4,5,12,12,12],[11]*7]
+ assert counts==[[11]*7,[8,8,9,9,12,35,35],[4]*7,[40]*7,[4,4,4,5,12,12,12],[11]*7]
  ev("""()=>{const animate=Element.prototype.animate;Element.prototype.animate=function(f,o){return animate.call(this,f,{...o,duration:1})}}""")
  p.select_option('#sel',index=1)
  p.click('[data-limit="5"]')

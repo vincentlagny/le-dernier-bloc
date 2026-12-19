@@ -1,5 +1,5 @@
 # Le dernier bloc
-Ouvrir index.html dans un navigateur. Aucun serveur requis. La page est autonome.
+Ouvrir index.html dans un navigateur. Aucun serveur requis. Le moteur est autonome. Conserver plan-1865.jpg, plan-2008.jpg et lipa-19bc.jpg à côté de la page pour consulter les cartes et la figure.
 Pour GitHub Pages, placer index.html à la racine d’un dépôt et sélectionner la branche de publication avec le dossier racine dans Settings > Pages.
 https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
 
@@ -33,15 +33,24 @@ Un Web Worker intégré à la page exécute les 16 essais avec les mêmes obstac
 | Tracé | 0° | 1° | 2° | 3° | 4° | 5° à 15° | Verticaux à ±5° |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Grand pan détaillé | 8 | 8 | 9 | 9 | 12 | 35 | 31/35 |
+| Lipa et al. | 40 | 40 | 40 | 40 | 40 | 40 | 40/40 |
 | Cusco | 4 | 4 | 4 | 5 | 12 | 12 | 10/12 |
 
-Les deux autres vues se démontent dès 0°. Le pourcentage de verticales porte uniquement sur les retraits de la séquence affichée.
+Les trois autres vues se démontent dès 0°. Le pourcentage de verticales porte uniquement sur les retraits de la séquence affichée.
 
 ## Validation proportionnée
 
 - Texte ou lien modifié, vérifier le passage ou la destination.
 - Interface, vérifier le parcours touché sur mobile et ordinateur. Pour le sélecteur, lancer `python3 test_v04.py --interface` sur le site recompilé et servi localement.
 - Commandes, vérifier les gestes et les états concernés.
-- Moteur, géométrie ou version majeure, lancer les suites V0.3 et V0.4 complètes. Les quatre vues publiques couvrent 64 couples relevé et plafond. Le tracé simplifié reste un témoin dans geo.py (variable a, blocs X), hors du site public.
+- Moteur, géométrie ou version majeure, lancer les suites V0.3 et V0.4 complètes. Les cinq vues publiques couvrent 80 couples relevé et plafond. Le tracé simplifié reste un témoin dans geo.py (variable a, blocs X), hors du site public.
 
 Pour test_v04.py, utiliser les conditions de test de la V0.3. La variable SITE permet de tester une autre adresse HTTPS. Les imports de test comprennent deux pierres emboîtées, seules puis avec une troisième pierre libre. Lors d’une publication, changer la version du cache dans sw.js et vérifier la réouverture hors ligne.
+
+## Cartes et relevés de Sacsayhuamán • 19 décembre 2026
+
+- Plans de contexte conservés hors connexion. Mariano Felipe Paz Soldán, 1865, extrait de la [planche de l’atlas](https://commons.wikimedia.org/wiki/File:Fortaleza_de_Sacsahuaman%3B_Plano_antiguo_del_Cuzco.png), David Rumsey Historical Map Collection. Scarton, 2008, [schéma des remparts](https://commons.wikimedia.org/wiki/File:Sacsayhuman-map.jpg). Domaine public. Les plans n’ont pas été géoréférencés entre eux.
+- Cartes complémentaires accessibles en ligne dans la rubrique Cartes. SETOPANT, figures 75, 76 et 78. INGEMMET, géologie et drainage. UNSAAC, annexe 6. Les modèles du ministère péruvien de la Culture et du Smithsonian sont consultables à la source. Aucun de ces liens ne vaut segmentation des trois remparts.
+- Leonel Lipa, Nicola Tarque, Luca Pelà et José María Goicolea (2024), [Seismic numerical analysis of an Inca stone wall in Sacsayhuaman using rigid body dynamics within a finite element framework](https://doi.org/10.1016/j.engfailanal.2024.108254), Engineering Failure Analysis 161, 108254, p. 11, fig. 19b et 19c. Extrait JPEG et adaptation des contours par Le dernier bloc sous [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), usage non commercial et attribution à conserver pour les réutilisations et exports de ce tracé.
+- Le fichier lipa.py conserve les points de la figure 19c et la correction affine. La base est ramenée à l’horizontale et la hauteur est ajustée aux proportions publiées de 8,64 m × 4 m. Le cisaillement estimé vaut 0,04. Les coordonnées sont en unités graphiques. Les bords de coupe, le pied masqué par les flèches et les inflexions des joints sont incertains. Les pierres 7 et 8 sont particulièrement petites. Les 40 faces forment une surface continue sans recouvrement. Aucun encastrement et aucune rotation. Ce calcul de levage ne reproduit pas l’étude sismique.
+- Essai de sensibilité. Pour les valeurs de cisaillement 0, 0,02, 0,03, 0,04, 0,05, 0,06 et 0,08, la verticale suffit sur le dessin. Ce contrôle ne teste ni les erreurs locales des joints ni les faces cachées. Ne pas déduire une technique de construction du seul résultat.

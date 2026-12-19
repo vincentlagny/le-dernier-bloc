@@ -5,7 +5,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 url = os.getenv('SITE', 'http://127.0.0.1:8080/')
-expected = [[11]*16, [8,8,9,9,12]+[35]*11, [4]*16, [4,4,4,5]+[12]*12]
+expected = [[11]*16, [8,8,9,9,12]+[35]*11, [4]*16, [40]*16, [4,4,4,5]+[12]*12]
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROME'))
     page = browser.new_page(viewport=dict(width=390,height=844), has_touch=True,
@@ -18,22 +18,26 @@ with sync_playwright() as pw:
     assert not ev('measure.open') and ev('selected===20 && limit===0')
     ev("navigator.serviceWorker.ready")
     wait('navigator.serviceWorker.controller')
-    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4.2'))")
+    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4.3'))")
     page.context.set_offline(True)
     page.reload()
     assert page.locator('#demo').count() == 0
-    assert ev('sel.options.length===4 && D===data[1] && ids.length===35')
+    assert ev('sel.options.length===5 && D===data[1] && ids.length===35')
+    tap('#atlas summary')
+    wait('Array.from(document.querySelectorAll("img")).every(img=>img.naturalWidth>0)')
+    tap('#atlas summary')
+    assert ev('document.images.length===4')
     if '--interface' in sys.argv:
-        for i,n in enumerate([11,35,4,12]):
+        for i,n in enumerate([11,35,4,40,12]):
             page.select_option('#sel',index=i)
             assert ev('ids.length') == n
-            assert ('photographique' in page.inner_text('#note')) == (i==3)
+            assert ('photographique' in page.inner_text('#note')) == (i==4)
         for width in [320,390,1280]:
             page.set_viewport_size(dict(width=width,height=844))
             assert ev('document.documentElement.scrollWidth<=innerWidth')
         for _ in range(2):
             page.set_input_files('#file','exemple.json')
-            wait('sel.options.length===5 && D===data[4] && ids.length===11')
+            wait('sel.options.length===6 && D===data[5] && ids.length===11')
         assert not errors,errors
         print('Interface OK',url)
         raise SystemExit
@@ -81,7 +85,7 @@ with sync_playwright() as pw:
         wait('results && studied===D')
         assert ev('results.map(r=>r.total)') == series
         print(i,series,ev('results[5].counts'))
-        if i in (1,3):
+        if i in (1,4):
             assert ev('results[5].counts') == ({'0':31,'2':1,'4':1,'-5':2} if i==1
                                                else {'0':10,'3':1,'-4':1})
             assert ('88,6' if i==1 else '83,3') in page.inner_text('#ratio')
@@ -106,7 +110,7 @@ with sync_playwright() as pw:
             puzzle[3]=[[0,-2],[4,-2],[4,0],[0,0]]
         page.set_input_files('#file',dict(name='test.json',mimeType='application/json',
                                            buffer=json.dumps(puzzle).encode()))
-        wait('n=>D===data[4] && ids.length===n && results && studied===D',arg=2+count)
+        wait('n=>D===data[5] && ids.length===n && results && studied===D',arg=2+count)
         assert ev('results.map(r=>r.total)') == [count]*16
         assert 'incomplet' in page.inner_text('#answer')
         assert ev("$('distribution').hidden") == (count==0)
