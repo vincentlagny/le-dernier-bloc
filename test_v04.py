@@ -6,6 +6,8 @@ from playwright.sync_api import sync_playwright
 
 url = os.getenv('SITE', 'http://127.0.0.1:8080/')
 expected = [[11]*16, [8,8,9,9,12]+[35]*11, [4]*16, [40]*16, [4,4,4,5]+[12]*12]
+sizes=[11,11,10,11,12,13,13,8,11,12]
+expected.extend([[n]*16 for n in sizes])
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROME'))
     page = browser.new_page(viewport=dict(width=390,height=844), has_touch=True,
@@ -18,11 +20,11 @@ with sync_playwright() as pw:
     assert not ev('measure.open') and ev('selected===20 && limit===0')
     ev("navigator.serviceWorker.ready")
     wait('navigator.serviceWorker.controller')
-    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4b-profils-1'))")
+    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4b-profils-2'))")
     page.context.set_offline(True)
     page.reload()
     assert page.locator('#demo').count() == 0
-    assert ev('sel.options.length===5 && D===data[1] && ids.length===35')
+    assert ev('sel.options.length===15 && D===data[1] && ids.length===35')
     tap('#atlas summary')
     wait('Array.from(document.querySelectorAll("img")).every(img=>img.naturalWidth>0)')
     tap('#atlas summary')
@@ -41,7 +43,16 @@ with sync_playwright() as pw:
     tap('#profilePrev')
     assert ev('profileChoice.value==="23" && !profileFrame.classList.contains("expanded")')
     assert ev('D===data[1] && selected===20 && done.length===0')
-    tap('#profiles summary')
+    tap('#runProfile')
+    assert ev('D.profile.figure===23 && ids.length===12 && !fragment.hidden')
+    tap('#play summary')
+    tap('#step')
+    wait('done.length===1 && !anim')
+    tap('#seePhoto')
+    assert ev('profileChoice.value==="23"')
+    tap('#runProfile')
+    assert ev('done.length===1')
+    page.select_option('#sel',index=1)
     assert 'V0.4b' in page.inner_text('header')
     assert not ev('compare.open')
     tap('#compare summary')
@@ -52,7 +63,7 @@ with sync_playwright() as pw:
         assert rows.nth(i).locator('td').all_text_contents()==[
             f'{series[0]} / {total}', f'{series.index(total)}°']
     if '--interface' in sys.argv:
-        for i,n in enumerate([11,35,4,40,12]):
+        for i,n in enumerate([11,35,4,40,12]+sizes):
             page.select_option('#sel',index=i)
             assert ev('ids.length') == n
             assert ('photographique' in page.inner_text('#note')) == (i==4)
@@ -61,7 +72,7 @@ with sync_playwright() as pw:
             assert ev('document.documentElement.scrollWidth<=innerWidth')
         for _ in range(2):
             page.set_input_files('#file','exemple.json')
-            wait('sel.options.length===6 && D===data[5] && ids.length===11')
+            wait('sel.options.length===16 && D===data[importIndex] && ids.length===11')
         assert not errors,errors
         print('Interface OK',url)
         raise SystemExit
@@ -135,7 +146,7 @@ with sync_playwright() as pw:
             puzzle[3]=[[0,-2],[4,-2],[4,0],[0,0]]
         page.set_input_files('#file',dict(name='test.json',mimeType='application/json',
                                            buffer=json.dumps(puzzle).encode()))
-        wait('n=>D===data[5] && ids.length===n && results && studied===D',arg=2+count)
+        wait('n=>D===data[importIndex] && ids.length===n && results && studied===D',arg=2+count)
         assert ev('results.map(r=>r.total)') == [count]*16
         assert 'incomplet' in page.inner_text('#answer')
         assert ev("$('distribution').hidden") == (count==0)

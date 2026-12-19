@@ -1,6 +1,7 @@
 from geo import *
 import json
 from lipa import trace
+from parements import panels
 from itertools import permutations
 assert sum(all(order.index(i)>order.index(j) for i in order for j in solve(order)[2][i]) for order in permutations(range(16,20)))==5
 dat=[]
@@ -10,5 +11,25 @@ for ids,d in [(Y,fine),(X,fine),(list(range(16,20)),fine),(list(lipa),lipa),(lis
  w,z,b=solve(ids,d=d)
  dat.append(dict(p={i:d[i] for i in ids},b={i:sorted(b[i]) for i in ids},order=sum(w,[])))
  dat[-1]['count']=str(count(ids,b)); print(w,z,dat[-1]['count'])
-open('index.html','w').write(open('source.htm').read().replace('PHOTOHERE','data:image/jpeg;base64,'+__import__('base64').b64encode(open('cusco.jpg','rb').read()).decode()).replace('DATAHERE',json.dumps(dat)))
+options, rows = [], []
+for profile,d in panels:
+ ids=list(d)
+ w,z,b=solve(ids,d=d)
+ # Retirer un bloc ne peut libérer que de nouvelles trajectoires.
+ remaining=set(z)
+ graphs=[b]
+ threshold=0
+ while remaining and threshold<15:
+  threshold+=1
+  slope=math.tan(math.radians(threshold))
+  graphs.extend([graph(d,slope),graph(d,-slope)])
+  while free:={i for i in remaining if any(not g[i]&remaining for g in graphs)}:
+   remaining-=free
+ result='Non atteint' if remaining else f'{threshold}°' 
+ dat.append(dict(profile=profile,p=d,b={i:sorted(b[i]) for i in ids},order=sum(w,[]),count=str(count(ids,b))))
+ label=profile['label']
+ n=len(ids)
+ options.append(f'<option>{label} · {n} blocs</option>')
+ rows.append(f'<tr><th scope="row">{label} · schéma</th><td>{n-len(z)} / {n}</td><td>{result}</td></tr>')
+open('index.html','w').write(open('source.htm').read().replace('PROFILEOPTIONS',''.join(options)).replace('PROFILEROWS',''.join(rows)).replace('PHOTOHERE','data:image/jpeg;base64,'+__import__('base64').b64encode(open('cusco.jpg','rb').read()).decode()).replace('DATAHERE',json.dumps(dat)))
 open('exemple.json','w').write(json.dumps(dat[0]['p']))

@@ -124,9 +124,10 @@ body{overflow-wrap:anywhere}
 <form method="dialog"><button>Retour au démonstrateur</button></form>
 </dialog>
 <nav>
-<select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Sacsayhuamán · 40 blocs, Lipa</option><option>Cusco · Hatun Rumiyoc, photographie</option></select>
+<select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Sacsayhuamán · 40 blocs, Lipa</option><option>Cusco · Hatun Rumiyoc, photographie</option><optgroup label="Sacsayhuamán · 10 schémas exploratoires">PROFILEOPTIONS</optgroup></select>
 <div id="angles" role="group" aria-label="Inclinaison maximale du levage"><button data-limit="0" aria-pressed="true">Strict <strong>0°</strong></button><button data-limit="5" aria-pressed="false">Accompagné <strong>±5°</strong></button><button data-limit="15" aria-pressed="false">Oblique <strong>±15°</strong></button></div>
 </nav>
+<div id="fragment" hidden class="row spread sub" style="margin-bottom:12px"><span><strong>Schéma exploratoire</strong> · <span id="zone"></span><br>Joints simplifiés, bords libres. Les angles valent pour ce fragment en 2D.</span><button id="seePhoto">Voir la photo</button></div>
 <main><div id="stage"><div class="tools"><span id="num"></span><button id="minus" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button><button id="focus">Cibler</button><button id="fit">Vue entière</button></div>
 <div id="scroll"><svg id="wall" xmlns="http://www.w3.org/2000/svg" aria-label="Mur interactif"></svg></div>
 <div id="bar"><div id="fill"></div></div>
@@ -155,7 +156,7 @@ body{overflow-wrap:anywhere}
 <p class="sub">Simulation indépendante de votre partie. Les angles sont entiers et les silhouettes en 2D. La répartition dépend de l’ordre des retraits. Elle ne révèle ni l’angle historique de pose ni le procédé de construction.</p>
 </div></details><p id="note"></p>
 <details><summary>Comment lire le résultat ?</summary><p>Touchez une pierre, puis déplacez le curseur pour essayer une direction. Le trait pointillé prolonge le trajet théorique. Le double cercle marque un point du premier contact qui empêcherait la suite du mouvement. Sur un joint entier, plusieurs points peuvent entrer en contact simultanément. Les pierres hachurées se trouvent plus loin sur le trajet ou au premier contact. Le curseur explore aussi les angles hors du mode choisi. Seul le bouton de levage applique le mouvement. Pincez le mur pour zoomer et faites-le glisser pour vous déplacer. Chaque bloc suit une droite sans rotation. Le calcul essaie la verticale puis chaque degré entier à droite et à gauche dans la limite choisie. Le mode automatique privilégie les plus petits angles disponibles. Les flèches indiquent la direction de sortie. L’orange signale les obstacles sur la trajectoire testée. Un passage entre deux degrés peut échapper au calcul. « Remonter » rejoue les gestes en sens inverse.</p><p>Le calcul porte sur les silhouettes retracées à la main. Les frontières du fragment sont libres. Les contacts sans chevauchement sont admis. La profondeur, les frottements et la stabilité restent inconnus. Un blocage du dessin ne prouve ni le moulage ni l’impossibilité du levage réel.</p></details>
-<details id="compare"><summary>Comparer les cinq tracés</summary>
+<details id="compare"><summary>Comparer les 15 tracés</summary>
 <p>À Sacsayhuamán, les <strong>40 pierres du modèle de Lipa</strong> sortent à la verticale et se reposent en ordre inverse. Sur le grand pan de Protzen, le levage vertical s’arrête après <strong>8 retraits sur 35</strong>. En autorisant jusqu’à 5° d’inclinaison de chaque côté, le mur entier se démonte.</p>
 <div class="scroll-table"><table aria-label="Résultats de référence depuis le mur intact">
 <thead><tr><th scope="col">Tracé</th><th scope="col">Retraits à 0°</th><th scope="col">Seuil</th></tr></thead>
@@ -165,11 +166,12 @@ body{overflow-wrap:anywhere}
 <tr><th scope="row">Lit 16 à 19</th><td>4 / 4</td><td>0°</td></tr>
 <tr><th scope="row">Lipa et al.</th><td>40 / 40</td><td>0°</td></tr>
 <tr><th scope="row">Cusco · Hatun Rumiyoc</th><td>4 / 12</td><td>4°</td></tr>
-</tbody></table></div>
+PROFILEROWS</tbody></table></div>
 <p>Le seuil est la plus petite inclinaison maximale, testée par degrés entiers, qui permet de démonter puis de remonter tout le tracé. Chaque essai commence avec le mur intact.</p>
+<p>Les dix schémas isolent chacun une partie du parement. L’absence de voisins en bordure et la simplification des joints peuvent faciliter les retraits.</p>
 <p>Les quatre premières vues concernent Sacsayhuamán. Le lit de quatre pierres est un extrait du grand pan. Le tracé de Lipa provient d’une vue en perspective redressée approximativement. Les contours et les limites du fragment influencent les résultats. Ces essais en façade ne permettent pas de départager assemblage et moulage sur place.</p>
 </details>
-<details id="profiles"><summary>Observer les trois remparts · 10 profils photographiques</summary>
+<details id="profiles"><summary>Observer et simuler les 10 profils des trois remparts</summary>
 <div class="viewer">
 <p>Suivez les joints entre les pierres. Les taches rouges indiquent les lichens étudiés par Esther Pumaccahua Rocca. Les mentions <i>Cara a</i> et <i>Cara b</i> désignent deux faces du tronçon.</p>
 <div class="controls">
@@ -202,7 +204,8 @@ body{overflow-wrap:anywhere}
 </div>
 <figcaption aria-live="polite"><strong id="profileLabel"></strong> <span id="profileReading"></span></figcaption>
 </figure>
-<p>Ces photographies permettent de comparer les formes. La perspective, les raccords du montage et les parties masquées empêchent de mesurer un angle de levage fiable. Les simulations restent limitées aux cinq tracés du démonstrateur.</p>
+<p><button id="runProfile">Simuler ce tronçon</button></p>
+<p>Chaque modèle représente une partie du mur. Les proportions sont estimées à vue et les contours masqués sont hypothétiques. La perspective et les raccords des photos limitent la précision des angles.</p>
 <p class="credit">Esther Pumaccahua Rocca, <a href="https://repositorio.unsaac.edu.pe/handle/20.500.12918/4204" target="_blank" rel="noopener">Efectos de Lecidea sp. (Liquenobionta) en elementos líticos del sector de Baluartes-Saqsaywaman-Cusco</a>, UNSAAC, 2018. Figures 14 à 23 reproduites sans modification sous <a href="https://creativecommons.org/licenses/by-nc-nd/2.5/pe/" target="_blank" rel="noopener">licence CC BY-NC-ND 2.5 Pérou</a>. <a id="profileSource" target="_blank" rel="noopener">Voir la page de la thèse</a>.</p>
 <p class="credit">Pour aller plus loin, <a href="https://restaurosac.com/assets/brochure-laser-scanner.pdf#page=5" target="_blank" rel="noopener">Restauro montre le relevé laser d’un bastion</a>. La photographie du chantier ne fournit pas les coordonnées des joints.</p>
 </div></details>
@@ -477,12 +480,12 @@ function render(left,free){
  $('lift').disabled=!i||blocked||!!mode;
  $('lift').textContent=!i?'Lever la sélection':blocked?'Trajectoire bloquée':out?'Autoriser ±'+(Math.abs(probe)<=5?5:15)+'°':'Lever le bloc '+i+' ↑';
  $('lift').onclick=()=>{if(anim)return;if(out)document.querySelector('[data-limit="'+(Math.abs(probe)<=5?5:15)+'"]').click();else take(i,false,probe)};
- const size=frame.w*(ids.length>12?.017:.033),unit=frame.w/1000;
+ const size=frame.w*(D.profile?.029:ids.length>12?.017:.033),unit=frame.w/1000;
  let html='<defs><pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#bb5035"/><path d="M0 0V9" stroke="#923726" stroke-width="3"/></pattern></defs>';
  for(const n of ids){
   const gone=done.includes(n),bad=hits.some(p=>p.j===n),active=n===i;
   const fill=gone?'#e4e3db':active?'#e8ae54':bad?'url(#stripe)':free.includes(n)?(available[n]?'#235e92':'#15634e'):'#cfc5b2';
-  let {x,y}=bounds(n);
+  let {x,y}=bounds(n);if(D.profile?.labels[n])[x,y]=D.profile.labels[n];
   if(D===data[1]){if(n===3)y+=30;if(n===21)x-=10}if(D===data[4]&&n===9)y-=15;
   html+='<g id="b'+n+'" '+(gone?'':'role="button" tabindex="0" aria-label="Bloc '+n+'" data-id="'+n+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStone('+n+')}"')+'><polygon stroke="#fffefa" stroke-width="'+2*unit+'" points="'+D.p[n].join(' ')+'" fill="'+fill+'"/><text x="'+x+'" y="'+y+'" font-size="'+size+'" dominant-baseline="central" text-anchor="middle" fill="'+(gone?'#a1a39b':active||(!bad&&!free.includes(n))?'#213629':'white')+'">'+n+'</text></g>'
  }
@@ -505,7 +508,10 @@ $('zero').onclick=()=>{if(!anim){probe=0;draw()}};
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
 
 const importIndex=data.length;
-function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];historyAngles=[];D=data[$('sel').selectedIndex];ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;frame={l,t,w,h}; selected=ids.includes(20)&&$('sel').selectedIndex===1?20:ids.find(i=>D.b[i].length)||ids[0];probe=0;fit();draw();if(measure.open)startStudy()}
+function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];historyAngles=[];D=data[$('sel').selectedIndex];
+$('fragment').hidden=!D.profile;
+$('zone').textContent=D.profile?.zone||'';
+ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;frame={l,t,w,h}; selected=ids.includes(20)&&$('sel').selectedIndex===1?20:ids.find(i=>D.b[i].length)||ids[0];probe=0;fit();draw();if(measure.open)startStudy()}
 function draw(){
  let left=ids.filter(i=>!done.includes(i));choices(left);
  let free=left.filter(i=>available[i]!==undefined);
@@ -515,7 +521,7 @@ $('num').textContent=done.length+' / '+ids.length+' blocs retirés';$('fill').st
 const oblique=historyAngles.filter(Boolean).length;
 $('history').hidden=!done.length;$('trail').textContent=done.length?(done.length-oblique)+' à la verticale · '+oblique+' en diagonale · max. '+Math.max(0,...historyAngles.map(Math.abs))+'°':'';
 $('msg').textContent=!left.length?'Démontage terminé. Vous pouvez rejouer la pose.':free.length?'Blocs libres   '+free.map(i=>i+(available[i]?' '+label(available[i]):'')).join('  ·  '):'Aucun retrait possible aux angles testés.'+(limit<15?' Essayez le mode '+(limit?'oblique.':'accompagné.'):'');
-$('note').textContent=(D===data[3]?'Lipa et al. (2024), fig. 19c · Perspective corrigée approximativement. Les angles dépendent du tracé. ':D===data[4]?'Tracé photographique non rectifié. ':D===data[importIndex]?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'');
+$('note').textContent=(D.profile?'E. Pumaccahua Rocca (2018), fig. '+D.profile.figure+' · Schéma du fragment. ':D===data[3]?'Lipa et al. (2024), fig. 19c · Perspective corrigée approximativement. Les angles dépendent du tracé. ':D===data[4]?'Tracé photographique non rectifié. ':D===data[importIndex]?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'');
 $('auto').textContent=mode?'Ⅱ Pause':'▷ Démonter';$('auto').disabled=!mode&&!free.length;$('step').disabled=!free.length||!!mode;$('undo').disabled=$('back').disabled=!done.length||!!mode}
 async function take(i,rev=false,angle=available[i]){
  if(anim||i===undefined||(!rev&&done.includes(i)))return;
@@ -581,13 +587,34 @@ data[importIndex]={p,b,order};$('sel').options[importIndex]=new Option('Import �
   $('profilePhoto').alt=label+' de Sacsayhuamán. '+notes[n];
   $('profileIndex').textContent=(choice.selectedIndex+1)+' / '+choice.length;
   $('profileLabel').textContent=label+' · Fig. '+n+'.';
-  $('profileReading').textContent=notes[n];
+  const model=data.find(d=>d.profile?.figure===n);
+  $('profileReading').textContent=notes[n]+' Fragment simulé · '+model.profile.zone;
+  $('runProfile').textContent=model===D?'Revenir à la simulation':'Simuler ce tronçon · '+Object.keys(model.p).length+' blocs';
   $('profileSource').href='https://repositorio.unsaac.edu.pe/server/api/core/bitstreams/1fb9cd81-b5cf-41dc-b453-fd56a6f5ef71/content#page='+(n<17?69:n<21?70:71);
  }
  function cycle(step){
   choice.selectedIndex=(choice.selectedIndex+step+choice.length)%choice.length;
   showProfile();
  }
+ $('seePhoto').onclick=()=>{
+  choice.value=String(D.profile.figure);
+  $('profiles').open=true;
+  showProfile();
+  choice.focus({preventScroll:true});
+  $('profiles').scrollIntoView();
+ };
+ $('runProfile').onclick=()=>{
+  const index=data.findIndex(d=>d.profile?.figure===Number(choice.value));
+  if(D!==data[index]){
+   $('sel').selectedIndex=index;
+   init();
+  }
+  $('profiles').open=false;
+  $('sel').focus({preventScroll:true});
+  $('sel').scrollIntoView();
+ };
+ $('profiles').ontoggle=()=>{if($('profiles').open)showProfile()};
+ $('sel').addEventListener('change',()=>{if($('profiles').open)showProfile()});
  choice.onchange=showProfile;
  $('profilePrev').onclick=()=>cycle(-1);
  $('profileNext').onclick=()=>cycle(1);
