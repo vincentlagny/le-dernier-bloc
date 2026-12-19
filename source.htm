@@ -74,7 +74,7 @@ body{overflow-wrap:anywhere}
 <button data-panel="presentation">Présentation</button>
 <button aria-current="page">Démonstrateur</button>
 <button data-panel="installation">Installation sur smartphone</button>
-</div></div><div><small>Atelier de levage · V0.4</small><h1>Le dernier bloc</h1></div></div><button id="demo">Étudier le bloc 20 après 8 retraits</button></header>
+</div></div><div><small>Atelier de levage · V0.4</small><h1>Le dernier bloc</h1></div></div></header>
 <dialog class="info" id="presentation" aria-labelledby="titrePresentation">
 <h2 id="titrePresentation" tabindex="-1" autofocus>Présentation</h2>
 <h3>Tout commence avec Inka Enigma</h3>
@@ -95,7 +95,7 @@ body{overflow-wrap:anywhere}
 <form method="dialog"><button>Retour au démonstrateur</button></form>
 </dialog>
 <nav>
-<select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · 35 blocs, tracé simplifié</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Cusco · Hatun Rumiyoc, photographie</option></select>
+<select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Cusco · Hatun Rumiyoc, photographie</option></select>
 <div id="angles" role="group" aria-label="Inclinaison maximale du levage"><button data-limit="0" aria-pressed="true">Strict <strong>0°</strong></button><button data-limit="5" aria-pressed="false">Accompagné <strong>±5°</strong></button><button data-limit="15" aria-pressed="false">Oblique <strong>±15°</strong></button></div>
 </nav>
 <main><div id="stage"><div class="tools"><span id="num"></span><button id="minus" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button><button id="focus">Cibler</button><button id="fit">Vue entière</button></div>
@@ -126,7 +126,7 @@ body{overflow-wrap:anywhere}
 <p class="sub">Simulation indépendante de votre partie. Les angles sont entiers et les silhouettes en 2D. La répartition dépend de l’ordre des retraits. Elle ne révèle ni l’angle historique de pose ni le procédé de construction.</p>
 </div></details><p id="note"></p>
 <details><summary>Comment lire le résultat ?</summary><p>Touchez une pierre, puis déplacez le curseur pour essayer une direction. Le trait pointillé prolonge le trajet théorique. Le double cercle marque un point du premier contact qui empêcherait la suite du mouvement. Sur un joint entier, plusieurs points peuvent entrer en contact simultanément. Les pierres hachurées se trouvent plus loin sur le trajet ou au premier contact. Le curseur explore aussi les angles hors du mode choisi. Seul le bouton de levage applique le mouvement. Pincez le mur pour zoomer et faites-le glisser pour vous déplacer. Chaque bloc suit une droite sans rotation. Le calcul essaie la verticale puis chaque degré entier à droite et à gauche dans la limite choisie. Le mode automatique privilégie les plus petits angles disponibles. Les flèches indiquent la direction de sortie. L’orange signale les obstacles sur la trajectoire testée. Un passage entre deux degrés peut échapper au calcul. « Remonter » rejoue les gestes en sens inverse.</p><p>Le calcul porte sur les silhouettes retracées à la main. Les frontières du fragment sont libres. Les contacts sans chevauchement sont admis. La profondeur, les frottements et la stabilité restent inconnus. Un blocage du dessin ne prouve ni le moulage ni l’impossibilité du levage réel.</p></details>
-<details><summary>Relevés, sources et photographie</summary><p>Les quatre premières vues proviennent des deux pans de la figure 37 de <a href="https://doi.org/10.2307/990027">Jean-Pierre Protzen (1985), p. 181</a>. Les tracés diffèrent par le nombre de points conservés sur certains joints. Le lit 16 à 19 est extrait du grand pan.</p><p>Hatun Rumiyoc, sélection de douze silhouettes visibles. La perspective et le recadrage modifient les résultats. Numérotation locale. <a href="https://commons.wikimedia.org/wiki/File:12-Angled_Stone_(7640968610).jpg">David Stanley, 12-Angled Stone</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p><img src="PHOTOHERE" alt="Pierre aux douze angles à Cusco"><p>Autres ressources à étudier, non intégrées au modèle : <a href="https://3d.si.edu/collections/inkaroad">Smithsonian, Inka Road</a> et <a href="https://restaurosac.com/assets/brochure-laser-scanner.pdf#page=5">relevé laser Restauro</a>.</p></details>
+<details><summary>Relevés, sources et photographie</summary><p>Les trois premières vues proviennent des deux pans de la figure 37 de <a href="https://doi.org/10.2307/990027">Jean-Pierre Protzen (1985), p. 181</a>. Le lit 16 à 19 est extrait du grand pan.</p><p>Hatun Rumiyoc, sélection de douze silhouettes visibles. La perspective et le recadrage modifient les résultats. Numérotation locale. <a href="https://commons.wikimedia.org/wiki/File:12-Angled_Stone_(7640968610).jpg">David Stanley, 12-Angled Stone</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p><img src="PHOTOHERE" alt="Pierre aux douze angles à Cusco"><p>Autres ressources à étudier, non intégrées au modèle : <a href="https://3d.si.edu/collections/inkaroad">Smithsonian, Inka Road</a> et <a href="https://restaurosac.com/assets/brochure-laser-scanner.pdf#page=5">relevé laser Restauro</a>.</p></details>
 <details><summary>Ajouter un relevé de façade</summary><p>Charger un fichier JSON associant chaque numéro de pierre à une liste ordonnée de sommets [x,y], axe vertical orienté vers le bas. Utiliser des polygones simples sans recouvrement, avec des arêtes communes exactement superposées.</p><input type="file" id="file" aria-label="Importer un relevé JSON" accept=".json"><button id="save">Exporter le tracé</button><p id="err"></p></details>
 <footer>Vincent Lagny · Expérience de levage en deux dimensions</footer>
 <script>
@@ -386,7 +386,7 @@ function render(left,free){
   const gone=done.includes(n),bad=hits.some(p=>p.j===n),active=n===i;
   const fill=gone?'#e4e3db':active?'#e8ae54':bad?'url(#stripe)':free.includes(n)?(available[n]?'#235e92':'#15634e'):'#cfc5b2';
   let {x,y}=bounds(n);
-  if(D===data[1]||D===data[2]){if(n===3)y+=30;if(n===21)x-=10}if(D===data[4]&&n===9)y-=15;
+  if(D===data[1]){if(n===3)y+=30;if(n===21)x-=10}if(D===data[3]&&n===9)y-=15;
   html+='<g id="b'+n+'" '+(gone?'':'role="button" tabindex="0" aria-label="Bloc '+n+'" data-id="'+n+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStone('+n+')}"')+'><polygon stroke="#fffefa" stroke-width="'+2*unit+'" points="'+D.p[n].join(' ')+'" fill="'+fill+'"/><text x="'+x+'" y="'+y+'" font-size="'+size+'" dominant-baseline="central" text-anchor="middle" fill="'+(gone?'#a1a39b':active||(!bad&&!free.includes(n))?'#213629':'white')+'">'+n+'</text></g>'
  }
  if(i){
@@ -405,11 +405,6 @@ function render(left,free){
 $('clear').onclick=()=>{if(!anim){selected=null;probe=0;draw()}};
 $('angle').oninput=e=>{if(!anim){probe=+e.target.value;draw()}};
 $('zero').onclick=()=>{if(!anim){probe=0;draw()}};
-$('demo').onclick=()=>{
- measure.open=false;$('sel').selectedIndex=1;limit=0;
- document.querySelectorAll('[data-limit]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.limit===0)));
- init();done=D.order.slice();historyAngles=done.map(()=>0);selected=20;draw();focusOn(20)
-};
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
 
 function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];historyAngles=[];D=data[$('sel').selectedIndex];ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;frame={l,t,w,h}; selected=ids.includes(20)&&$('sel').selectedIndex===1?20:ids.find(i=>D.b[i].length)||ids[0];probe=0;fit();draw();if(measure.open)startStudy()}
@@ -421,7 +416,7 @@ $('num').textContent=done.length+' / '+ids.length+' blocs retirés';$('fill').st
 const oblique=historyAngles.filter(Boolean).length;
 $('history').hidden=!done.length;$('trail').textContent=done.length?(done.length-oblique)+' à la verticale · '+oblique+' en diagonale · max. '+Math.max(0,...historyAngles.map(Math.abs))+'°':'';
 $('msg').textContent=!left.length?'Démontage terminé. Vous pouvez rejouer la pose.':free.length?'Blocs libres   '+free.map(i=>i+(available[i]?' '+label(available[i]):'')).join('  ·  '):'Aucun retrait possible aux angles testés.'+(limit<15?' Essayez le mode '+(limit?'oblique.':'accompagné.'):'');
-$('note').textContent=($('sel').selectedIndex===4?'Tracé photographique non rectifié. ':$('sel').selectedIndex>4?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'');
+$('note').textContent=($('sel').selectedIndex===3?'Tracé photographique non rectifié. ':$('sel').selectedIndex>3?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'');
 if(mode===1&&!free.length||mode===-1&&!done.length)mode=0;
 $('auto').textContent=mode?'Ⅱ Pause':'▷ Démonter';$('auto').disabled=!mode&&!free.length;$('step').disabled=!free.length||!!mode;$('undo').disabled=$('back').disabled=!done.length||!!mode}
 async function take(i,rev=false,angle=available[i]){
@@ -459,7 +454,7 @@ n+=q.length;if(n>2200)throw Error();edges[k]=[];b[k]=[];
 q.forEach(([x,y],i)=>{let [u,v]=q[(i+1)%q.length];if(u!==x)edges[k].push([Math.min(x,u),Math.max(x,u),x,y,(v-y)/(u-x)])});if(!edges[k].length)throw Error()}
 for(let i of ks)for(let j of ks)if(i!==j&&edges[i].some(([l,r,x,y,m])=>edges[j].some(([L,R,X,Y,M])=>{let u=Math.max(l,L),v=Math.min(r,R);return v-u>1e-7&&[u,v].some(z=>y+m*(z-x)-Y-M*(z-X)>1e-6)})))b[i].push(+j);
 let order=[];while(true){let i=ks.map(Number).find(i=>!order.includes(i)&&b[i].every(j=>order.includes(j)));if(!i)break;order.push(i)}
-data[5]={p,b,order};$('sel').options[5]=new Option('Import · '+file.name,'5');$('sel').selectedIndex=5;init();$('err').textContent='Tracé chargé. Vérifiez visuellement les contours.'}catch{$('err').textContent='Fichier invalide ou trop grand. Limites de 150 blocs et 2 200 sommets.'}e.target.value=''}
+data[4]={p,b,order};$('sel').options[4]=new Option('Import · '+file.name,'4');$('sel').selectedIndex=4;init();$('err').textContent='Tracé chargé. Vérifiez visuellement les contours.'}catch{$('err').textContent='Fichier invalide ou trop grand. Limites de 150 blocs et 2 200 sommets.'}e.target.value=''}
 // Navigation sans réinitialiser le relevé.
 {
  const toggle=$('logo'), list=$('rubriques'), nav=$('navigation');

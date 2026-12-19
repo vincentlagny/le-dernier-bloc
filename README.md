@@ -20,7 +20,7 @@ Pour reproduire le test, choisir le tracé détaillé de Sacsayhuamán et lancer
 
 
 ## V0.3 • Comprendre les blocages
-La sélection est distincte du levage. Le curseur teste une direction signée, indépendamment du plafond du mode automatique. Le bouton « Étudier le bloc 20 après 8 retraits » réinitialise la vue sur cet exemple. Les hachures identifient les obstacles sur le trajet entier. Un anneau par premier obstacle indique un point représentatif du contact. Dans le repère cisaillé, la différence de hauteur entre deux segments est affine sur leur intervalle commun. On en minimise la partie positive en excluant les contacts sans pénétration. Les tolérances du moteur sont de 1e-7 en largeur et 1e-6 en hauteur dans les unités du tracé.
+La sélection est distincte du levage. Le curseur teste une direction signée, indépendamment du plafond du mode automatique. Pour étudier le bloc 20, lancer le démontage à 0° sur le grand pan détaillé, puis le sélectionner après les huit retraits. Les hachures identifient les obstacles sur le trajet entier. Un anneau par premier obstacle indique un point représentatif du contact. Dans le repère cisaillé, la différence de hauteur entre deux segments est affine sur leur intervalle commun. On en minimise la partie positive en excluant les contacts sans pénétration. Les tolérances du moteur sont de 1e-7 en largeur et 1e-6 en hauteur dans les unités du tracé.
 
 Sur HTTPS ou localhost, le service worker conserve la page et les icônes pour une réouverture hors connexion après chargement complet. La partie en cours reste en mémoire vive. Pour tester, lancer python3 build.py puis python3 -m http.server 8080 et, depuis un autre terminal, python3 test_v03.py avec Playwright et Chromium installés. La variable CHROME permet de préciser le chemin de Chromium.
 
@@ -35,6 +35,13 @@ Un Web Worker intégré à la page exécute les 16 essais avec les mêmes obstac
 | Grand pan détaillé | 8 | 8 | 9 | 9 | 12 | 35 | 31/35 |
 | Cusco | 4 | 4 | 4 | 5 | 12 | 12 | 10/12 |
 
-Les trois autres vues se démontent dès 0°. Le pourcentage de verticales porte uniquement sur les retraits de la séquence affichée.
+Les deux autres vues se démontent dès 0°. Le pourcentage de verticales porte uniquement sur les retraits de la séquence affichée.
 
-Après compilation, exécuter aussi python3 test_v04.py dans les conditions de test de la V0.3. La variable SITE permet de tester une autre adresse HTTPS. Les imports de test comprennent deux pierres emboîtées, seules puis avec une troisième pierre libre. Lors d’une publication, changer la version du cache dans sw.js et vérifier la réouverture hors ligne.
+## Validation proportionnée
+
+- Texte ou lien modifié, vérifier le passage ou la destination.
+- Interface, vérifier le parcours touché sur mobile et ordinateur. Pour le sélecteur, lancer `python3 test_v04.py --interface` sur le site recompilé et servi localement.
+- Commandes, vérifier les gestes et les états concernés.
+- Moteur, géométrie ou version majeure, lancer les suites V0.3 et V0.4 complètes. Les quatre vues publiques couvrent 64 couples relevé et plafond. Le tracé simplifié reste un témoin dans geo.py (variable a, blocs X), hors du site public.
+
+Pour test_v04.py, utiliser les conditions de test de la V0.3. La variable SITE permet de tester une autre adresse HTTPS. Les imports de test comprennent deux pierres emboîtées, seules puis avec une troisième pierre libre. Lors d’une publication, changer la version du cache dans sw.js et vérifier la réouverture hors ligne.

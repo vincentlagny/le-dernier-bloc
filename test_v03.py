@@ -14,7 +14,10 @@ with sync_playwright() as pw:
  p.reload()
  assert ev("document.images[0].naturalWidth")==1024
  p.context.set_offline(False)
- p.tap('#demo')
+ p.emulate_media(reduced_motion='reduce')
+ p.tap('#auto')
+ p.wait_for_function('done.length===8 && !mode')
+ p.tap('#focus')
  assert ev('done.join()')=='25,33,24,32,34,21,23,22'
  assert ev('inspect(20,ids.filter(i=>!done.includes(i)),0).first.map(p=>[p.j,p.x,p.y])')==[[19,1652,331]]
  p.tap('#try')
@@ -40,7 +43,7 @@ with sync_playwright() as pw:
   p.set_viewport_size(dict(width=w,height=880))
   assert ev('document.documentElement.scrollWidth<=innerWidth')
  p.set_input_files('#file','exemple.json')
- p.wait_for_function('D===data[5]')
+ p.wait_for_function('D===data[4]')
  assert ev("D.order.join()===data[0].order.join()")
  counts=ev("""()=>data.map((d,index)=>{
   $('sel').selectedIndex=index;init();
@@ -58,9 +61,9 @@ with sync_playwright() as pw:
   })
  })""")
  print(counts)
- assert counts==[[11]*7,[8,8,9,9,12,35,35],[35]*7,[4]*7,[4,4,4,5,12,12,12],[11]*7]
+ assert counts==[[11]*7,[8,8,9,9,12,35,35],[4]*7,[4,4,4,5,12,12,12],[11]*7]
  ev("""()=>{const animate=Element.prototype.animate;Element.prototype.animate=function(f,o){return animate.call(this,f,{...o,duration:1})}}""")
- p.click('#demo')
+ p.select_option('#sel',index=1)
  p.click('[data-limit="5"]')
  p.click('#auto')
  p.wait_for_function('done.length===35')
