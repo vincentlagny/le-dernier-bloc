@@ -1,4 +1,4 @@
-const cacheName='dernier-bloc-v0.4.0';
+const cacheName='dernier-bloc-v0.4.1';
 const assets=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

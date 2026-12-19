@@ -17,12 +17,22 @@ with sync_playwright() as pw:
     assert not ev('measure.open') and ev('selected===20 && limit===0')
     ev("navigator.serviceWorker.ready")
     wait('navigator.serviceWorker.controller')
-    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4.0'))")
+    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4.1'))")
     page.context.set_offline(True)
     page.reload()
     tap('#demo')
     state = '[done,historyAngles,zoom,center,selected,probe,limit]'
     before = ev(state)
+    for panel in ('presentation', 'installation'):
+        tap('#logo')
+        tap(f'[data-panel="{panel}"]')
+        assert ev(f'document.getElementById("{panel}").open')
+        tap(f'#{panel} button')
+        assert ev(state) == before
+    tap('#logo')
+    tap('#rubriques [aria-current]')
+    assert ev('rubriques.hidden && document.activeElement===sel')
+    assert ev(state) == before
     assert len(before[0]) == 8
     toggle = '#measure > summary'
     tap(toggle)

@@ -52,8 +52,48 @@ body{overflow-wrap:anywhere}
 .bin b{text-align:right}
 #study .sub{margin:12px 0}
 @media(max-width:480px){#num{width:100%}.tools{justify-content:space-between}#measure>summary{font-size:1em}}
+#navigation{position:relative}
+#logo{display:flex;align-items:center;gap:5px;border:0;background:none;padding:0}
+#logo:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px 0}
+#logo[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-4px}
+#rubriques,.info{background:#fffefa;color:#163d35;border:1px solid #cdd5cb;border-radius:14px;box-shadow:0 10px 32px #123f3726}
+#rubriques{position:absolute;top:calc(100% + 6px);left:0;z-index:20;padding:6px;width:min(17rem,91vw);max-height:65vh;overflow:auto}
+#rubriques button{display:block;width:100%;text-align:left;border:none}
+#rubriques button:hover,#rubriques button:focus-visible{background:#edf1e9}
+#rubriques [aria-current]{font-weight:bold;background:#e1ede4}
+.info{width:min(33rem,92vw);padding:clamp(16px,5vw,30px);line-height:1.55;max-height:88vh}
+.info::backdrop{background:#0b302b85}
+.info h2{font-size:1.6rem;line-height:1.15}
+.info h3{margin:1.25em 0 .25em;font-size:1.05rem}
+.info p{margin:.5em 0 1em}
+.info button{background:#154f40;color:white;width:100%}
+@media(max-width:390px){header h1{font-size:1.85rem}header small{letter-spacing:.7px}}
 </style>
-<header><div class="row"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#154f40"/><path fill="#fff9df" d="M7 39V20L18 17 22 27 19 39ZM22 39L25 28 41 25V39Z"/><path fill="#ebb36d" d="M21 15L32 7 41 11V22L25 25Z"/></svg><div><small>Atelier de levage · V0.4</small><h1>Le dernier bloc</h1></div></div><button id="demo">Étudier le bloc 20 après 8 retraits</button></header>
+<header><div class="row"><div id="navigation"><button id="logo" aria-label="Menu principal" aria-controls="rubriques" aria-expanded="false"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#154f40"/><path fill="#fff9df" d="M7 39V20L18 17 22 27 19 39ZM22 39L25 28 41 25V39Z"/><path fill="#ebb36d" d="M21 15L32 7 41 11V22L25 25Z"/></svg></button>
+<div id="rubriques" hidden>
+<button data-panel="presentation">Présentation</button>
+<button aria-current="page">Démonstrateur</button>
+<button data-panel="installation">Installation sur smartphone</button>
+</div></div><div><small>Atelier de levage · V0.4</small><h1>Le dernier bloc</h1></div></div><button id="demo">Étudier le bloc 20 après 8 retraits</button></header>
+<dialog class="info" id="presentation" aria-labelledby="titrePresentation">
+<h2 id="titrePresentation" tabindex="-1" autofocus>Présentation</h2>
+<h3>Tout commence avec Inka Enigma</h3>
+<p>Dans <em>Inka Enigma</em>, le réalisateur Patrice Pouillard, à l’origine du projet BAM (Bâtisseurs de l’Ancien Monde), et l’équipe de BAM Investigations nous invitent à suivre du regard les joints des murs de Sacsayhuamán. Leur remarquable travail de terrain a changé notre regard sur ces pierres. Passé le premier étonnement devant leur taille, une question demeure. Comment les a-t-on emboîtées ?</p>
+<p><a href="https://bam-investigations.com/" target="_blank" rel="noopener">Découvrir BAM Investigations</a> · <a href="https://bam.okast.tv/series/inka-enigma" target="_blank" rel="noopener">Voir la série</a></p>
+<h3>Quelle pierre a été posée en dernier ?</h3>
+<p>Si l’on pouvait refaire le geste à l’envers, cette pierre serait la première à sortir. De cette idée est né <em>Le dernier bloc</em>, une expérience indépendante proposée par Vincent Lagny.</p>
+<p>Essayez de démonter le mur à la verticale, une pierre à la fois, sans la tourner. Si elle bute, inclinez légèrement le levage. Puis remontez le mur en inversant les gestes.</p>
+<p>Le tracé de façade permet de tester un ordre de pose possible en deux dimensions. À lui seul, il ne permet pas de trancher entre assemblage de blocs et moulage sur place.</p>
+<form method="dialog"><button>Retour au démonstrateur</button></form>
+</dialog>
+<dialog class="info" id="installation" aria-labelledby="titreInstallation">
+<h2 id="titreInstallation" tabindex="-1" autofocus>Installation sur smartphone</h2>
+<h3>iPhone (Safari)</h3>
+<p>Ouvrez le site, touchez <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Activez <strong>Ouvrir comme app web</strong> si proposé, puis <strong>Ajouter</strong>.</p>
+<h3>Android (Chrome)</h3>
+<p>Ouvrez le site, touchez le menu <strong>⋮</strong>, puis <strong>Installer et créer un raccourci</strong> (ou <strong>Ajouter à l’écran d’accueil</strong>), et confirmez.</p>
+<form method="dialog"><button>Retour au démonstrateur</button></form>
+</dialog>
 <nav>
 <select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · 35 blocs, tracé simplifié</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Cusco · Hatun Rumiyoc, photographie</option></select>
 <div id="angles" role="group" aria-label="Inclinaison maximale du levage"><button data-limit="0" aria-pressed="true">Strict <strong>0°</strong></button><button data-limit="5" aria-pressed="false">Accompagné <strong>±5°</strong></button><button data-limit="15" aria-pressed="false">Oblique <strong>±15°</strong></button></div>
@@ -420,5 +460,29 @@ q.forEach(([x,y],i)=>{let [u,v]=q[(i+1)%q.length];if(u!==x)edges[k].push([Math.m
 for(let i of ks)for(let j of ks)if(i!==j&&edges[i].some(([l,r,x,y,m])=>edges[j].some(([L,R,X,Y,M])=>{let u=Math.max(l,L),v=Math.min(r,R);return v-u>1e-7&&[u,v].some(z=>y+m*(z-x)-Y-M*(z-X)>1e-6)})))b[i].push(+j);
 let order=[];while(true){let i=ks.map(Number).find(i=>!order.includes(i)&&b[i].every(j=>order.includes(j)));if(!i)break;order.push(i)}
 data[5]={p,b,order};$('sel').options[5]=new Option('Import · '+file.name,'5');$('sel').selectedIndex=5;init();$('err').textContent='Tracé chargé. Vérifiez visuellement les contours.'}catch{$('err').textContent='Fichier invalide ou trop grand. Limites de 150 blocs et 2 200 sommets.'}e.target.value=''}
+// Navigation sans réinitialiser le relevé.
+{
+ const toggle=$('logo'), list=$('rubriques'), nav=$('navigation');
+ function showMenu(open){
+  list.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.onclick=()=>showMenu(list.hidden);
+ document.addEventListener('click',e=>{if(!nav.contains(e.target))showMenu(false)});
+ nav.addEventListener('focusout',e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget))showMenu(false)});
+ nav.onkeydown=e=>{
+  if(e.key==='Escape'&&!list.hidden){showMenu(false);toggle.focus()}
+ };
+ list.onclick=e=>{
+  const item=e.target.closest('button');
+  if(!item)return;
+  showMenu(false);
+  toggle.focus();
+  if(item.dataset.panel){
+   if(mode)$('auto').click();
+   $(item.dataset.panel).showModal();
+  }else $('sel').focus();
+ };
+}
 </script></html>
 
