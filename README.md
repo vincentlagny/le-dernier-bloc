@@ -1,4 +1,4 @@
-# Le dernier bloc
+# Le dernier bloc · V0.4b
 Ouvrir index.html dans un navigateur. Aucun serveur requis. Le moteur est autonome. Conserver plan-1865.jpg, plan-2008.jpg et lipa-19bc.jpg à côté de la page pour consulter les cartes et la figure.
 Pour GitHub Pages, placer index.html à la racine d’un dépôt et sélectionner la branche de publication avec le dossier racine dans Settings > Pages.
 https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
@@ -47,8 +47,9 @@ Les trois autres vues se démontent dès 0°. Le pourcentage de verticales porte
 
 Pour test_v04.py, utiliser les conditions de test de la V0.3. La variable SITE permet de tester une autre adresse HTTPS. Les imports de test comprennent deux pierres emboîtées, seules puis avec une troisième pierre libre. Lors d’une publication, changer la version du cache dans sw.js et vérifier la réouverture hors ligne.
 
-## Cartes et relevés de Sacsayhuamán • 19 décembre 2026
+## V0.4b • Cartes et relevés de Sacsayhuamán • 19 décembre 2026
 
+- « Comparer les cinq tracés » affiche les retraits verticaux et le seuil de démontage réversible depuis le mur intact. La vérification rapide compare ce tableau aux séries de référence sans relancer les simulations.
 - Plans de contexte conservés hors connexion. Mariano Felipe Paz Soldán, 1865, extrait de la [planche de l’atlas](https://commons.wikimedia.org/wiki/File:Fortaleza_de_Sacsahuaman%3B_Plano_antiguo_del_Cuzco.png), David Rumsey Historical Map Collection. Scarton, 2008, [schéma des remparts](https://commons.wikimedia.org/wiki/File:Sacsayhuman-map.jpg). Domaine public. Les plans n’ont pas été géoréférencés entre eux.
 - Cartes complémentaires accessibles en ligne dans la rubrique Cartes. SETOPANT, figures 75, 76 et 78. INGEMMET, géologie et drainage. UNSAAC, annexe 6. Les modèles du ministère péruvien de la Culture et du Smithsonian sont consultables à la source. Aucun de ces liens ne vaut segmentation des trois remparts.
 - Leonel Lipa, Nicola Tarque, Luca Pelà et José María Goicolea (2024), [Seismic numerical analysis of an Inca stone wall in Sacsayhuaman using rigid body dynamics within a finite element framework](https://doi.org/10.1016/j.engfailanal.2024.108254), Engineering Failure Analysis 161, 108254, p. 11, fig. 19b et 19c. Extrait JPEG et adaptation des contours par Le dernier bloc sous [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), usage non commercial et attribution à conserver pour les réutilisations et exports de ce tracé.

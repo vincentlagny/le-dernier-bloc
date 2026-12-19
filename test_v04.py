@@ -1,4 +1,4 @@
-"""Recette V0.4. Servir le dépôt sur le port 8080 ou préciser SITE."""
+"""Recette V0.4b. Servir le dépôt sur le port 8080 ou préciser SITE."""
 import json
 import os
 import sys
@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     assert not ev('measure.open') and ev('selected===20 && limit===0')
     ev("navigator.serviceWorker.ready")
     wait('navigator.serviceWorker.controller')
-    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4.3'))")
+    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4b'))")
     page.context.set_offline(True)
     page.reload()
     assert page.locator('#demo').count() == 0
@@ -27,6 +27,15 @@ with sync_playwright() as pw:
     wait('Array.from(document.querySelectorAll("img")).every(img=>img.naturalWidth>0)')
     tap('#atlas summary')
     assert ev('document.images.length===4')
+    assert 'V0.4b' in page.inner_text('header')
+    assert not ev('compare.open')
+    tap('#compare summary')
+    rows=page.locator('#compare tbody tr')
+    assert rows.count()==len(expected)
+    for i,series in enumerate(expected):
+        total=max(series)
+        assert rows.nth(i).locator('td').all_text_contents()==[
+            f'{series[0]} / {total}', f'{series.index(total)}°']
     if '--interface' in sys.argv:
         for i,n in enumerate([11,35,4,40,12]):
             page.select_option('#sel',index=i)
@@ -41,6 +50,7 @@ with sync_playwright() as pw:
         assert not errors,errors
         print('Interface OK',url)
         raise SystemExit
+    tap('#compare summary')
     tap('#auto')
     wait('done.length===8 && !mode')
     tap('#focus')

@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123f37"><title>Le dernier bloc · Mesurer les angles</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123f37"><title>Le dernier bloc · Mesurer les angles · V0.4b</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1320px;padding:24px 4%;font:.9375rem/1.45 Arial,sans-serif;background:#f7f6f0;color:#163d35}
@@ -75,13 +75,21 @@ body{overflow-wrap:anywhere}
 #atlas li{margin:.65em 0}
 #atlas ul{padding-left:1.3em}
 @media(max-width:680px){#atlas .plans{grid-template-columns:1fr}}
+#compare table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;color:#163d35}
+#compare th,#compare td{padding:10px 6px;border-bottom:1px solid #d5dad1;text-align:right}
+#compare th:first-child{text-align:left}
+#compare thead{background:#e1ede4}
+#compare tbody th{font-weight:normal}
+#compare td{white-space:nowrap}
+#compare p{max-width:76ch}
+#compare .scroll-table{overflow-x:auto;max-width:100%}
 </style>
 <header><div class="row"><div id="navigation"><button id="logo" aria-label="Menu principal" aria-controls="rubriques" aria-expanded="false"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#154f40"/><path fill="#fff9df" d="M7 39V20L18 17 22 27 19 39ZM22 39L25 28 41 25V39Z"/><path fill="#ebb36d" d="M21 15L32 7 41 11V22L25 25Z"/></svg></button>
 <div id="rubriques" hidden>
 <button data-panel="presentation">Présentation</button>
 <button aria-current="page">Démonstrateur</button>
 <button data-panel="installation">Installation sur smartphone</button>
-</div></div><div><small>Atelier de levage · V0.4</small><h1>Le dernier bloc</h1></div></div></header>
+</div></div><div><small>Atelier de levage · <span style="text-transform:none">V0.4b</span></small><h1>Le dernier bloc</h1></div></div></header>
 <dialog class="info" id="presentation" aria-labelledby="titrePresentation">
 <h2 id="titrePresentation" tabindex="-1" autofocus>Présentation</h2>
 <h3>Tout commence avec Inka Enigma</h3>
@@ -133,6 +141,20 @@ body{overflow-wrap:anywhere}
 <p class="sub">Simulation indépendante de votre partie. Les angles sont entiers et les silhouettes en 2D. La répartition dépend de l’ordre des retraits. Elle ne révèle ni l’angle historique de pose ni le procédé de construction.</p>
 </div></details><p id="note"></p>
 <details><summary>Comment lire le résultat ?</summary><p>Touchez une pierre, puis déplacez le curseur pour essayer une direction. Le trait pointillé prolonge le trajet théorique. Le double cercle marque un point du premier contact qui empêcherait la suite du mouvement. Sur un joint entier, plusieurs points peuvent entrer en contact simultanément. Les pierres hachurées se trouvent plus loin sur le trajet ou au premier contact. Le curseur explore aussi les angles hors du mode choisi. Seul le bouton de levage applique le mouvement. Pincez le mur pour zoomer et faites-le glisser pour vous déplacer. Chaque bloc suit une droite sans rotation. Le calcul essaie la verticale puis chaque degré entier à droite et à gauche dans la limite choisie. Le mode automatique privilégie les plus petits angles disponibles. Les flèches indiquent la direction de sortie. L’orange signale les obstacles sur la trajectoire testée. Un passage entre deux degrés peut échapper au calcul. « Remonter » rejoue les gestes en sens inverse.</p><p>Le calcul porte sur les silhouettes retracées à la main. Les frontières du fragment sont libres. Les contacts sans chevauchement sont admis. La profondeur, les frottements et la stabilité restent inconnus. Un blocage du dessin ne prouve ni le moulage ni l’impossibilité du levage réel.</p></details>
+<details id="compare"><summary>Comparer les cinq tracés</summary>
+<p>À Sacsayhuamán, les <strong>40 pierres du modèle de Lipa</strong> sortent à la verticale et se reposent en ordre inverse. Sur le grand pan de Protzen, le levage vertical s’arrête après <strong>8 retraits sur 35</strong>. En autorisant jusqu’à 5° d’inclinaison de chaque côté, le mur entier se démonte.</p>
+<div class="scroll-table"><table aria-label="Résultats de référence depuis le mur intact">
+<thead><tr><th scope="col">Tracé</th><th scope="col">Retraits à 0°</th><th scope="col">Seuil</th></tr></thead>
+<tbody>
+<tr><th scope="row">Petit pan</th><td>11 / 11</td><td>0°</td></tr>
+<tr><th scope="row">Grand pan détaillé</th><td>8 / 35</td><td>5°</td></tr>
+<tr><th scope="row">Lit 16 à 19</th><td>4 / 4</td><td>0°</td></tr>
+<tr><th scope="row">Lipa et al.</th><td>40 / 40</td><td>0°</td></tr>
+<tr><th scope="row">Cusco · Hatun Rumiyoc</th><td>4 / 12</td><td>4°</td></tr>
+</tbody></table></div>
+<p>Le seuil est la plus petite inclinaison maximale, testée par degrés entiers, qui permet de démonter puis de remonter tout le tracé. Chaque essai commence avec le mur intact.</p>
+<p>Les quatre premières vues concernent Sacsayhuamán. Le lit de quatre pierres est un extrait du grand pan. Le tracé de Lipa provient d’une vue en perspective redressée approximativement. Les contours et les limites du fragment influencent les résultats. Ces essais en façade ne permettent pas de départager assemblage et moulage sur place.</p>
+</details>
 <details id="atlas"><summary>Cartes des remparts de Sacsayhuamán</summary>
 <p>Repérez les trois lignes en zigzag. Sur le plan de 1865, elles se trouvent à gauche. Sur le schéma de 2008, elles longent le bord supérieur. Ouvrez une carte pour l’agrandir.</p>
 <div class="plans">
