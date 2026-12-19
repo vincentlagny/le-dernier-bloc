@@ -83,6 +83,20 @@ body{overflow-wrap:anywhere}
 #compare td{white-space:nowrap}
 #compare p{max-width:76ch}
 #compare .scroll-table{overflow-x:auto;max-width:100%}
+#profiles{color:#163d35}
+#profiles .viewer{max-width:1180px;margin:6px auto 16px}
+#profiles .controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#profiles select{font-size:1rem;flex:1;min-width:0}
+#profiles button{min-width:44px}
+#profiles figure{margin:0}
+#profiles figcaption{line-height:1.55;margin-top:10px}
+#profiles p{max-width:86ch}
+#profileFrame{background:#fff;overflow:auto;max-height:70vh;border:1px solid #cdd5cb;border-radius:10px}
+#profilePhoto{display:block;width:auto;max-width:100%;margin:auto;height:auto}
+#profileFrame.expanded img{width:max(155%,1100px);max-width:none}
+#profileZoom[aria-pressed=true]{background:#154f40;color:white}
+#profiles .credit{font-size:.84rem;color:#49635b}
+@media(max-width:600px){#profiles select{flex-basis:100%}#profileZoom{margin-left:auto}}
 </style>
 <header><div class="row"><div id="navigation"><button id="logo" aria-label="Menu principal" aria-controls="rubriques" aria-expanded="false"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#154f40"/><path fill="#fff9df" d="M7 39V20L18 17 22 27 19 39ZM22 39L25 28 41 25V39Z"/><path fill="#ebb36d" d="M21 15L32 7 41 11V22L25 25Z"/></svg></button>
 <div id="rubriques" hidden>
@@ -155,6 +169,43 @@ body{overflow-wrap:anywhere}
 <p>Le seuil est la plus petite inclinaison maximale, testée par degrés entiers, qui permet de démonter puis de remonter tout le tracé. Chaque essai commence avec le mur intact.</p>
 <p>Les quatre premières vues concernent Sacsayhuamán. Le lit de quatre pierres est un extrait du grand pan. Le tracé de Lipa provient d’une vue en perspective redressée approximativement. Les contours et les limites du fragment influencent les résultats. Ces essais en façade ne permettent pas de départager assemblage et moulage sur place.</p>
 </details>
+<details id="profiles"><summary>Observer les trois remparts · 10 profils photographiques</summary>
+<div class="viewer">
+<p>Suivez les joints entre les pierres. Les taches rouges indiquent les lichens étudiés par Esther Pumaccahua Rocca. Les mentions <i>Cara a</i> et <i>Cara b</i> désignent deux faces du tronçon.</p>
+<div class="controls">
+<select id="profileChoice" aria-label="Choisir un profil photographique">
+<optgroup label="Premier rempart">
+<option value="14">I · Tronçon 3</option>
+<option value="15">I · Tronçon 8</option>
+<option value="16">I · Tronçon 16</option>
+</optgroup>
+<optgroup label="Deuxième rempart">
+<option value="17">II · Tronçon 2</option>
+<option value="18">II · Tronçon 17</option>
+<option value="19">II · Tronçon 18</option>
+<option value="20" selected>II · Tronçon 19</option>
+</optgroup>
+<optgroup label="Troisième rempart">
+<option value="21">III · Tronçon 11</option>
+<option value="22">III · Tronçon 14</option>
+<option value="23">III · Tronçon 15</option>
+</optgroup>
+</select>
+<button id="profilePrev" aria-label="Profil précédent">←</button>
+<span id="profileIndex"></span>
+<button id="profileNext" aria-label="Profil suivant">→</button>
+<button id="profileZoom" aria-pressed="false" aria-controls="profileFrame">Agrandir</button>
+</div>
+<figure>
+<div id="profileFrame" tabindex="0" role="region" aria-label="Photographie du parement, défilement possible après agrandissement">
+<img id="profilePhoto" src="./profils/figure-20.jpg" alt="Deuxième rempart, tronçon 19, faces B et A">
+</div>
+<figcaption aria-live="polite"><strong id="profileLabel"></strong> <span id="profileReading"></span></figcaption>
+</figure>
+<p>Ces photographies permettent de comparer les formes. La perspective, les raccords du montage et les parties masquées empêchent de mesurer un angle de levage fiable. Les simulations restent limitées aux cinq tracés du démonstrateur.</p>
+<p class="credit">Esther Pumaccahua Rocca, <a href="https://repositorio.unsaac.edu.pe/handle/20.500.12918/4204" target="_blank" rel="noopener">Efectos de Lecidea sp. (Liquenobionta) en elementos líticos del sector de Baluartes-Saqsaywaman-Cusco</a>, UNSAAC, 2018. Figures 14 à 23 reproduites sans modification sous <a href="https://creativecommons.org/licenses/by-nc-nd/2.5/pe/" target="_blank" rel="noopener">licence CC BY-NC-ND 2.5 Pérou</a>. <a id="profileSource" target="_blank" rel="noopener">Voir la page de la thèse</a>.</p>
+<p class="credit">Pour aller plus loin, <a href="https://restaurosac.com/assets/brochure-laser-scanner.pdf#page=5" target="_blank" rel="noopener">Restauro montre le relevé laser d’un bastion</a>. La photographie du chantier ne fournit pas les coordonnées des joints.</p>
+</div></details>
 <details id="atlas"><summary>Cartes des remparts de Sacsayhuamán</summary>
 <p>Repérez les trois lignes en zigzag. Sur le plan de 1865, elles se trouvent à gauche. Sur le schéma de 2008, elles longent le bord supérieur. Ouvrez une carte pour l’agrandir.</p>
 <div class="plans">
@@ -502,6 +553,47 @@ q.forEach(([x,y],i)=>{let [u,v]=q[(i+1)%q.length];if(u!==x)edges[k].push([Math.m
 for(let i of ks)for(let j of ks)if(i!==j&&edges[i].some(([l,r,x,y,m])=>edges[j].some(([L,R,X,Y,M])=>{let u=Math.max(l,L),v=Math.min(r,R);return v-u>1e-7&&[u,v].some(z=>y+m*(z-x)-Y-M*(z-X)>1e-6)})))b[i].push(+j);
 let order=[];while(true){let i=ks.map(Number).find(i=>!order.includes(i)&&b[i].every(j=>order.includes(j)));if(!i)break;order.push(i)}
 data[importIndex]={p,b,order};$('sel').options[importIndex]=new Option('Import · '+file.name);$('sel').selectedIndex=importIndex;init();$('err').textContent='Tracé chargé. Vérifiez visuellement les contours.'}catch{$('err').textContent='Fichier invalide ou trop grand. Limites de 150 blocs et 2 200 sommets.'}e.target.value=''}
+// Galerie documentaire indépendante de la simulation.
+{
+ const choice=$('profileChoice'), frame=$('profileFrame'), zoomButton=$('profileZoom');
+ const notes={
+  14:'Sur la face A, à droite, repérez les petites pierres entre les deux groupes de grands blocs.',
+  15:'Sur la face B, suivez le bord supérieur des blocs du bas. Plusieurs joints passent près des zones rouges.',
+  16:'À gauche, observez la rangée de gros blocs au sol. Le trait blanc sépare deux photographies.',
+  17:'Sur la face B, comparez les petites assises régulières de gauche aux pierres polygonales du centre.',
+  18:'Sur la face B, cherchez la pierre en pointe qui descend entre deux blocs au centre. La face A commence à droite du raccord.',
+  19:'Sur la face B, au milieu du mur, suivez les deux joints obliques qui dessinent une pointe vers la droite.',
+  20:'Commencez à gauche sur la face B. Suivez le joint en escalier, puis repérez la rupture de teinte du montage avant de poursuivre.',
+  21:'La vue est très oblique. Les blocs les plus éloignés paraissent plus étroits à cause de la perspective.',
+  22:'Comparez les deux côtés du passage. La coupure blanche entre les vues ne correspond pas à un joint.',
+  23:'Sur la face A, à droite, repérez le long joint oblique au pied du mur. La face B assemble plusieurs prises de vue.'
+ };
+ function magnify(on){
+  frame.classList.toggle('expanded',on);
+  zoomButton.setAttribute('aria-pressed',String(on));
+  zoomButton.textContent=on?'Vue entière':'Agrandir';
+  frame.scrollTo(0,0);
+ }
+ function showProfile(){
+  const n=Number(choice.value), label=choice.selectedOptions[0].textContent;
+  magnify(false);
+  $('profilePhoto').src='./profils/figure-'+n+'.jpg';
+  $('profilePhoto').alt=label+' de Sacsayhuamán. '+notes[n];
+  $('profileIndex').textContent=(choice.selectedIndex+1)+' / '+choice.length;
+  $('profileLabel').textContent=label+' · Fig. '+n+'.';
+  $('profileReading').textContent=notes[n];
+  $('profileSource').href='https://repositorio.unsaac.edu.pe/server/api/core/bitstreams/1fb9cd81-b5cf-41dc-b453-fd56a6f5ef71/content#page='+(n<17?69:n<21?70:71);
+ }
+ function cycle(step){
+  choice.selectedIndex=(choice.selectedIndex+step+choice.length)%choice.length;
+  showProfile();
+ }
+ choice.onchange=showProfile;
+ $('profilePrev').onclick=()=>cycle(-1);
+ $('profileNext').onclick=()=>cycle(1);
+ zoomButton.onclick=()=>magnify(!frame.classList.contains('expanded'));
+ showProfile();
+}
 // Navigation sans réinitialiser le relevé.
 {
  const toggle=$('logo'), list=$('rubriques'), nav=$('navigation');
