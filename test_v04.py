@@ -1,0 +1,92 @@
+"""Recette V0.4. Servir le dépôt sur le port 8080 ou préciser SITE."""
+import json
+import os
+from playwright.sync_api import sync_playwright
+
+url = os.getenv('SITE', 'http://127.0.0.1:8080/')
+expected = [[11]*16, [8,8,9,9,12]+[35]*11, [35]*16, [4]*16, [4,4,4,5]+[12]*12]
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv('CHROME'))
+    page = browser.new_page(viewport=dict(width=390,height=844), has_touch=True,
+                            is_mobile=True, reduced_motion='reduce')
+    page.set_default_timeout(10000)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    ev, wait, tap = page.evaluate, page.wait_for_function, page.tap
+    page.goto(url)
+    assert not ev('measure.open') and ev('selected===20 && limit===0')
+    ev("navigator.serviceWorker.ready")
+    wait('navigator.serviceWorker.controller')
+    assert ev("caches.keys().then(keys=>keys.includes('dernier-bloc-v0.4.0'))")
+    page.context.set_offline(True)
+    page.reload()
+    tap('#demo')
+    state = '[done,historyAngles,zoom,center,selected,probe,limit]'
+    before = ev(state)
+    assert len(before[0]) == 8
+    toggle = '#measure > summary'
+    tap(toggle)
+    wait('results!==undefined && results!==null')
+    assert page.locator('input[type=range]:visible').count() == 1
+    assert '100 %' in page.inner_text('#ratio')
+    page.press('#cap','End')
+    assert ev('+cap.value===15 && results[15].total===35')
+    tap(toggle)
+    assert ev(state) == before
+    tap('#try')
+    assert ev('probe===2')
+    tap(toggle)
+    wait('cap.value==="0"')
+    page.press('#cap','ArrowRight')
+    assert ev('+cap.value===1')
+    tap('[data-limit="5"]')
+    assert ev('+cap.value===5')
+    tap('#fit')
+    page.focus('#b20')
+    page.keyboard.press('Enter')
+    assert ev('!measure.open && selected===20')
+    tap(toggle)
+    tap('#distribution > summary')
+    for i,series in enumerate(expected):
+        page.select_option('#sel',index=i)
+        wait('results && studied===D')
+        assert ev('results.map(r=>r.total)') == series
+        print(i,series,ev('results[5].counts'))
+        if i in (1,4):
+            assert ev('results[5].counts') == ({'0':31,'2':1,'4':1,'-5':2} if i==1
+                                               else {'0':10,'3':1,'-4':1})
+            assert ('88,6' if i==1 else '83,3') in page.inner_text('#ratio')
+        else:
+            assert 'à la verticale' in page.inner_text('#answer')
+        for n in range(16):
+            page.fill('#cap',str(n))
+            assert ev('document.querySelector("#reading").textContent').startswith(
+                ('À ±'+str(n) if n else 'À 0')+'°, '+str(series[n])+' ')
+    for w in [320,390,768,1280]:
+        page.set_viewport_size(dict(width=w,height=880))
+        for size in ['100%','200%']:
+            ev('s=>document.documentElement.style.fontSize=s',size)
+            assert ev('document.documentElement.scrollWidth<=innerWidth'), (w,size)
+            assert ev('Array.from(document.querySelectorAll("button,summary,select,input")).every(e=>!e.offsetWidth||e.offsetHeight>=44)')
+        ev('document.documentElement.style.fontSize=""')
+    # Interlocking rectangular steps, with or without a free third block.
+    puzzle = {1:[[0,0],[4,0],[4,2],[8,2],[8,4],[4,4],[4,6],[0,6]],
+              2:[[4,0],[10,0],[10,6],[4,6],[4,4],[8,4],[8,2],[4,2]]}
+    for count in (0,1):
+        if count:
+            puzzle[3]=[[0,-2],[4,-2],[4,0],[0,0]]
+        page.set_input_files('#file',dict(name='test.json',mimeType='application/json',
+                                           buffer=json.dumps(puzzle).encode()))
+        wait('n=>D===data[5] && ids.length===n && results && studied===D',arg=2+count)
+        assert ev('results.map(r=>r.total)') == [count]*16
+        assert 'incomplet' in page.inner_text('#answer')
+        assert ev("$('distribution').hidden") == (count==0)
+        if not count:
+            assert 'Aucune pierre' in page.inner_text('#ratio')
+    page.set_input_files('#file','exemple.json')
+    wait('ids.length===11 && results && studied===D')
+    assert ev('results.every(r=>r.total===11)')
+    page.set_input_files('#file',dict(name='bad.json',mimeType='application/json',buffer=b'{}'))
+    wait("$('err').textContent.includes('invalide')")
+    assert not errors,errors
+    print('OK',url)

@@ -23,3 +23,18 @@ Pour reproduire le test, choisir le tracé détaillé de Sacsayhuamán et lancer
 La sélection est distincte du levage. Le curseur teste une direction signée, indépendamment du plafond du mode automatique. Le bouton « Étudier le bloc 20 après 8 retraits » réinitialise la vue sur cet exemple. Les hachures identifient les obstacles sur le trajet entier. Un anneau par premier obstacle indique un point représentatif du contact. Dans le repère cisaillé, la différence de hauteur entre deux segments est affine sur leur intervalle commun. On en minimise la partie positive en excluant les contacts sans pénétration. Les tolérances du moteur sont de 1e-7 en largeur et 1e-6 en hauteur dans les unités du tracé.
 
 Sur HTTPS ou localhost, le service worker conserve la page et les icônes pour une réouverture hors connexion après chargement complet. La partie en cours reste en mémoire vive. Pour tester, lancer python3 build.py puis python3 -m http.server 8080 et, depuis un autre terminal, python3 test_v03.py avec Playwright et Chromium installés. La variable CHROME permet de préciser le chemin de Chromium.
+
+## V0.4 • Mesurer les angles
+
+Ouvrir « Quel angle suffit pour démonter le mur ? ». La simulation repart du mur intact, même après un retrait manuel. Les trois modes règlent la partie. Le curseur de mesure ne change que la simulation. Une nouvelle sélection sur le mur rétablit le diagnostic individuel.
+
+Un Web Worker intégré à la page exécute les 16 essais avec les mêmes obstacles et priorités que la lecture automatique. À 0°, il suit l’ordre vertical de référence. À chaque plafond, il vérifie les poses dans l’ordre inverse, en conservant les blocs restés sur place. Cette vérification utilise le même modèle géométrique. Elle ne constitue pas une validation physique indépendante. Un résultat incomplet à 15° ne permet pas de conclure au-delà des directions testées.
+
+| Tracé | 0° | 1° | 2° | 3° | 4° | 5° à 15° | Verticaux à ±5° |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Grand pan détaillé | 8 | 8 | 9 | 9 | 12 | 35 | 31/35 |
+| Cusco | 4 | 4 | 4 | 5 | 12 | 12 | 10/12 |
+
+Les trois autres vues se démontent dès 0°. Le pourcentage de verticales porte uniquement sur les retraits de la séquence affichée.
+
+Après compilation, exécuter aussi python3 test_v04.py dans les conditions de test de la V0.3. La variable SITE permet de tester une autre adresse HTTPS. Les imports de test comprennent deux pierres emboîtées, seules puis avec une troisième pierre libre. Lors d’une publication, changer la version du cache dans sw.js et vérifier la réouverture hors ligne.
