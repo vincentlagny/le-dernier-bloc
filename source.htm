@@ -1,28 +1,55 @@
-<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le dernier bloc • Levage des pierres</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123f37"><title>Le dernier bloc · Comprendre les blocages</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:30px 4%;max-width:1220px;background:#f8f6f0;color:#173c35;font:16px/1.5 system-ui}h1{font:normal clamp(33px,5vw,60px) Georgia;margin:5px 0 15px}small{font-weight:650;letter-spacing:2px;font-size:11px}button,select{cursor:pointer;background:#fffdf9;border:1px solid #c9cfc5;border-radius:8px;font:inherit;color:inherit;padding:10px 14px;max-width:100%}button:disabled{opacity:.42;cursor:default}#auto{background:#145a47;color:white;min-width:132px}button:hover{border-color:#145a47}header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}#stage{margin-top:15px;background:#eeebe2;border:1px solid #dfdacf;border-radius:12px;overflow:hidden}#scroll{overflow:auto}svg{display:block;width:100%;height:clamp(280px,44vh,540px)}#bar{background:#dedfd6;height:5px}#fill{height:5px;background:#24775e}#bottom{padding:14px 18px;background:#fffdf9}#hist{margin:10px 0;font-variant-numeric:tabular-nums}#msg{margin:12px 0 0}#note,details,footer{font-size:14px;color:#49635b}summary{cursor:pointer;font-weight:bold}details{border-top:1px solid #cacfca;padding:14px 0}a{color:#145a47}g{cursor:pointer}text{pointer-events:none;font-weight:bold}g:hover polygon{stroke:#926220}#num{margin-left:auto;font-weight:bold}#speed{margin-left:auto}input{max-width:100%}img{width:min(100%,520px)}@media(max-width:760px){body{padding:15px 3%}button,select{font-size:14px;padding:9px}#bottom{padding:10px}svg.wide{min-width:800px}#speed{margin-left:0}#num{margin:0}#sel{width:100%}}
-select{height:46px;padding:4px 8px}body{font-family:Arial,sans-serif}#angles{display:flex;gap:4px;padding:4px;background:#e8e6dc;border-radius:12px;margin:0 0 16px}
-#angles button{flex:1;background:none;border:0;color:#46584f;font-size:15px}
-#angles button[aria-pressed=true]{background:#154f40;color:white}
-#angles strong{margin-left:6px}#trail{color:#235e92;font-weight:600;margin-top:8px}#hist{line-height:1.9;overflow-wrap:anywhere}#hist b{color:#235e92;white-space:nowrap}
-@media(max-width:600px){#angles button{padding:7px 1px;font-size:13px}#angles strong{display:block;margin:0}#num{width:100%}.row{font-size:14px}svg.wide{min-width:880px}svg{height:clamp(210px,35vh,360px)}}
+*{box-sizing:border-box}body{margin:auto;max-width:1320px;padding:24px 4%;font:15px/1.45 Arial,sans-serif;background:#f7f6f0;color:#163d35}
+header,.row,nav,.tools,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,nav,.spread{justify-content:space-between}h1,h2{font:normal 40px Georgia;margin:0;letter-spacing:-1px}h2{font-size:30px}
+small,.cap{font:bold 11px Arial;letter-spacing:1.55px;text-transform:uppercase;color:#547269}
+button,select{cursor:pointer;background:#fffefa;border:1px solid #cdd5cb;border-radius:9px;font:inherit;color:inherit;padding:9px 13px;max-width:100%;min-height:44px}
+button:disabled{opacity:.42;cursor:default}button:hover:enabled,select:hover{border-color:#12634e}
+button[aria-pressed=true],#lift,#auto{background:#154f40;color:white;border-color:#154f40}
+nav{margin:22px 0 14px}#angles{display:flex;background:#e6e9df;border-radius:11px;padding:4px}#angles button{min-height:38px;border:0}#angles button:not([aria-pressed=true]){background:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:16px}
+#stage,aside,section{background:#fffefa;border:1px solid #d6dacd;border-radius:16px;overflow:hidden}
+#stage{display:flex;flex-direction:column}.tools,.legend{padding:10px 14px}.tools button{padding:5px 10px;min-width:40px;min-height:40px}#num{margin-right:auto;font-weight:bold}
+#scroll{flex:1;position:relative;min-height:320px;background:radial-gradient(#cfd2c6 .8px,transparent 1px) 0 0/17px 17px,#f0efe7}
+#wall{width:100%;height:100%;position:absolute;touch-action:none;user-select:none;display:block}
+g[role]{cursor:pointer}g[role]:hover polygon,g[role]:focus polygon{stroke:#153c34}text{pointer-events:none;font-weight:bold}
+.legend{font-size:13px;gap:13px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+#bar,#fill{height:4px;background:#e6e9df}#fill{background:#24775e}
+aside{padding:20px;display:flex;flex-direction:column;gap:13px}#status{border-radius:24px;padding:5px 10px;font-weight:bold;font-size:13px}
+#why{min-height:44px}#angle{width:100%;accent-color:#165b49;margin:0;min-height:28px}#try{background:#eef1e8;border:none;text-align:left;padding:13px;line-height:1.45}
+#lift{width:100%;margin-top:auto}#angleLabel{font-weight:bold}#clear{min-height:0;padding:5px 8px}#try:disabled{opacity:1}
+section{margin:16px 0;padding:14px 18px}#speed{margin-left:auto}#trail,#hist,#msg{margin-top:7px;overflow-wrap:anywhere}#hist b,#trail{color:#235e92}#hist:empty,#trail:empty{display:none}
+#note,details,footer,#hist,#trail,.sub{font-size:14px;color:#49635b}summary{cursor:pointer;font-weight:bold}details{border-top:1px solid #cacfca;padding:14px 0}a{color:#145a47}img,input{max-width:100%}img{width:min(100%,520px)}
+@media(max-width:940px){main{grid-template-columns:1fr}#sel,#angles{width:100%}#angles button{flex:1;padding:5px;font-size:13px}nav{gap:9px;margin:12px 0}aside{gap:9px;padding:14px}#why{min-height:0}#scroll{min-height:clamp(222px,32svh,360px)}.tools,.legend{padding:7px 9px;gap:5px;font-size:12px}.legend{justify-content:space-between}body{padding:13px 3%}h1{font-size:30px}h2{font-size:25px}main{gap:10px}button,select{font-size:14px;padding:8px}#speed{margin:0}section{padding:10px}#demo{width:100%}#angles strong{display:block}.tools button{min-width:34px;padding:4px 7px}.cap,small{font-size:10px}#num{font-size:12px}}
 </style>
-<small>ARCHÉOLOGIE  /  GÉOMÉTRIE DES MURS INCAS</small>
-<header><h1>Le dernier bloc</h1><select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · 35 blocs, tracé simplifié</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Cusco · Hatun Rumiyoc, photographie</option></select></header>
+<header><div class="row"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#154f40"/><path fill="#fff9df" d="M7 39V20L18 17 22 27 19 39ZM22 39L25 28 41 25V39Z"/><path fill="#ebb36d" d="M21 15L32 7 41 11V22L25 25Z"/></svg><div><small>Atelier de levage · V0.3</small><h1>Le dernier bloc</h1></div></div><button id="demo">Étudier le bloc 20 après 8 retraits</button></header>
+<nav>
+<select id="sel" aria-label="Relevé"><option>Sacsayhuamán · 11 blocs</option><option>Sacsayhuamán · 35 blocs, tracé détaillé</option><option>Sacsayhuamán · 35 blocs, tracé simplifié</option><option>Sacsayhuamán · lit isolé 16 à 19</option><option>Cusco · Hatun Rumiyoc, photographie</option></select>
 <div id="angles" role="group" aria-label="Inclinaison maximale du levage"><button data-limit="0" aria-pressed="true">Strict <strong>0°</strong></button><button data-limit="5" aria-pressed="false">Accompagné <strong>±5°</strong></button><button data-limit="15" aria-pressed="false">Oblique <strong>±15°</strong></button></div>
-<div class="row"><b style="color:#146650">● Vertical</b> <b style="color:#235e92">● Incliné</b> <b style="color:#806f56">● En attente</b> <b style="color:#ae482a">● Obstacle</b><span id="num"></span></div>
-<div id="stage"><div id="scroll"><svg id="wall" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="bar"><div id="fill"></div></div><div id="bottom">
-<div class="row"><button id="auto">▶ Démonter</button><button id="step">Lever ↑</button><button id="undo">Reposer ↓</button><button id="back">Remonter</button><button id="reset">Réinitialiser</button>
+</nav>
+<main><div id="stage"><div class="tools"><span id="num"></span><button id="minus" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button><button id="focus">Cibler</button><button id="fit">Vue entière</button></div>
+<div id="scroll"><svg id="wall" xmlns="http://www.w3.org/2000/svg" aria-label="Mur interactif"></svg></div>
+<div id="bar"><div id="fill"></div></div>
+<div class="legend"><span><i style="background:#15634e"></i>Libre</span><span><i style="background:#235e92"></i>Incliné</span><span><i style="background:#e8ae54"></i>Sélection</span><span><i style="background:#b9442a"></i>Obstacle</span><b>⊙ Contact</b></div></div>
+<aside aria-live="polite"><div class="row spread"><small>Diagnostic</small><span id="status"></span></div>
+<div class="row spread"><h2 id="title"></h2><button id="clear" aria-label="Désélectionner">✕</button></div>
+<div id="why"></div><div class="row spread"><label for="angle">Trajectoire testée</label><span id="angleLabel"></span></div>
+<div><input type="range" min="-15" max="15" value="0" id="angle"><div class="row spread sub"><span>15° gauche</span><button id="zero">0°</button><span>15° droite</span></div></div>
+<button id="try"></button><button id="lift"></button></aside></main>
+<section>
+<div class="row"><button id="auto">▷ Démonter</button><button id="step">Pas suivant</button><button id="undo">Reposer ↓</button><button id="back">Remonter</button><button id="reset">Réinitialiser</button>
 <select id="speed" aria-label="Vitesse"><option value="1500">× 0,5</option><option selected value="750">× 1</option><option value="375">× 2</option><option value="150">× 5</option></select></div>
-<div id="msg" aria-live="polite"></div></div></div>
-<div id="trail"></div><div id="hist"></div><p id="note"></p>
-<details><summary>Comment lire le résultat ?</summary><p>Touchez un bloc pour tester sa sortie. Chaque bloc suit une droite sans rotation. Le calcul essaie la verticale puis chaque degré entier à droite et à gauche dans la limite choisie. Le mode automatique privilégie les plus petits angles disponibles. Les flèches indiquent la direction de sortie. L’orange signale les obstacles sur la trajectoire testée. Un passage entre deux degrés peut échapper au calcul. « Remonter » rejoue les gestes en sens inverse.</p><p>Le calcul porte sur les silhouettes retracées à la main. Les frontières du fragment sont libres. Les contacts sans chevauchement sont admis. La profondeur, les frottements et la stabilité restent inconnus. Un blocage du dessin ne prouve ni le moulage ni l’impossibilité du levage réel.</p></details>
+<div id="msg" aria-live="polite"></div>
+<div id="trail"></div><div id="hist"></div></section><p id="note"></p>
+<details><summary>Comment lire le résultat ?</summary><p>Touchez une pierre, puis déplacez le curseur pour essayer une direction. Le trait pointillé prolonge le trajet théorique. Le double cercle marque un point du premier contact qui empêcherait la suite du mouvement. Sur un joint entier, plusieurs points peuvent entrer en contact simultanément. Les pierres hachurées se trouvent plus loin sur le trajet ou au premier contact. Le curseur explore aussi les angles hors du mode choisi. Seul le bouton de levage applique le mouvement. Pincez le mur pour zoomer et faites-le glisser pour vous déplacer. Chaque bloc suit une droite sans rotation. Le calcul essaie la verticale puis chaque degré entier à droite et à gauche dans la limite choisie. Le mode automatique privilégie les plus petits angles disponibles. Les flèches indiquent la direction de sortie. L’orange signale les obstacles sur la trajectoire testée. Un passage entre deux degrés peut échapper au calcul. « Remonter » rejoue les gestes en sens inverse.</p><p>Le calcul porte sur les silhouettes retracées à la main. Les frontières du fragment sont libres. Les contacts sans chevauchement sont admis. La profondeur, les frottements et la stabilité restent inconnus. Un blocage du dessin ne prouve ni le moulage ni l’impossibilité du levage réel.</p></details>
 <details><summary>Relevés, sources et photographie</summary><p>Les quatre premières vues proviennent des deux pans de la figure 37 de <a href="https://doi.org/10.2307/990027">Jean-Pierre Protzen (1985), p. 181</a>. Les tracés diffèrent par le nombre de points conservés sur certains joints. Le lit 16 à 19 est extrait du grand pan.</p><p>Hatun Rumiyoc, sélection de douze silhouettes visibles. La perspective et le recadrage modifient les résultats. Numérotation locale. <a href="https://commons.wikimedia.org/wiki/File:12-Angled_Stone_(7640968610).jpg">David Stanley, 12-Angled Stone</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p><img src="PHOTOHERE" alt="Pierre aux douze angles à Cusco"><p>Autres ressources à étudier, non intégrées au modèle : <a href="https://3d.si.edu/collections/inkaroad">Smithsonian, Inka Road</a> et <a href="https://restaurosac.com/assets/brochure-laser-scanner.pdf#page=5">relevé laser Restauro</a>.</p></details>
 <details><summary>Ajouter un relevé de façade</summary><p>Charger un fichier JSON associant chaque numéro de pierre à une liste ordonnée de sommets [x,y], axe vertical orienté vers le bas. Utiliser des polygones simples sans recouvrement, avec des arêtes communes exactement superposées.</p><input type="file" id="file" accept=".json"><button id="save">Exporter le tracé</button><p id="err"></p></details>
 <footer>Vincent Lagny · Expérience de levage en deux dimensions</footer>
 <script>
 const data=DATAHERE,$=id=>document.getElementById(id);
-let done=[],D,ids,anim=null,mode=0,dist,gen=0;
+let done=[],D,ids,anim=null,mode=0,gen=0;
 let limit=0,historyAngles=[],available={},nextId;
 const label=a=>a===0?'↑ 0°':(a<0?'↖ ':'↗ ')+Math.abs(a)+'°';
 const candidates=()=>[0,...Array.from({length:limit},(_,i)=>[i+1,-1-i]).flat()];
@@ -59,32 +86,164 @@ document.querySelectorAll('#angles button').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('#angles button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
  draw();if(cut>=0)$('msg').textContent='Retour au dernier retrait compatible avec cette limite. '+$('msg').textContent
 });
-function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];historyAngles=[];D=data[$('sel').selectedIndex];ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;dist=h+2*w;$('wall').setAttribute('viewBox',[l-w*.022,t-h*.15,w*1.044,h*1.21].join(' '));$('wall').setAttribute('class',ids.length>12?'wide':'');$('scroll').scrollLeft=0;draw()}
-function draw(hit=null){
+let selected,probe=0,frame,zoom=1,center;
+const wall=$('wall'),rad=a=>Math.tan(a*Math.PI/180);
+function view(){
+ const {l,t,w,h}=frame,aspect=wall.clientWidth/wall.clientHeight;
+ const W=Math.max(w*1.07,h*1.33*aspect)/zoom,H=W/aspect;
+ center.x=Math.min(l+w,Math.max(l,center.x));center.y=Math.min(t+h,Math.max(t,center.y));
+ wall.setAttribute('viewBox',[center.x-W/2,center.y-H/2,W,H].join(' '));
+}
+function fit(){zoom=1;center={x:frame.l+frame.w/2,y:frame.t+frame.h*.43};view()}
+function bounds(i){
+ const p=D.p[i],x=p.map(q=>q[0]),y=p.map(q=>q[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;
+ return {x:l+w/2,y:t+h/2,w,h}
+}
+function focusOn(i){
+ if(!i)return;
+ const b=bounds(i);fit();
+ zoom=Math.min(16,Math.max(1,Math.min(wall.viewBox.baseVal.width/(b.w*2.7),wall.viewBox.baseVal.height/(b.h*2.4))));
+ center={x:b.x,y:b.y-b.h*.22};view()
+}
+function adjust(f,x,y,dx=0,dy=0){
+ const box=wall.getBoundingClientRect(),s=wall.getScreenCTM().a,z=zoom;
+ zoom=Math.max(1,Math.min(16,z*f));
+ if(zoom===1)return fit();
+ center.x+=((x-box.left-box.width/2)*(1-z/zoom)-dx)/s;
+ center.y+=((y-box.top-box.height/2)*(1-z/zoom)-dy)/s;view()
+}
+$('plus').onclick=()=>{if(zoom===1&&selected)return focusOn(selected);zoom=Math.min(16,zoom*1.5);view()};
+$('minus').onclick=()=>{zoom/=1.5;if(zoom<=1)fit();else view()};
+$('fit').onclick=fit;$('focus').onclick=()=>focusOn(selected);
+new ResizeObserver(()=>{if(frame)view()}).observe(wall);
+wall.onwheel=e=>{if(anim)return;e.preventDefault();adjust(Math.exp(-e.deltaY*.002),e.clientX,e.clientY)};
+let fingers=new Map(),tap;
+function gesture(){
+ const [a,b=a]=fingers.values();return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1}
+}
+wall.onpointerdown=e=>{
+ if(anim)return;fingers.set(e.pointerId,e);tap=fingers.size===1?{x:e.clientX,y:e.clientY,i:+e.target.closest('g')?.dataset.id}:null;
+ wall.setPointerCapture(e.pointerId)
+};
+wall.onpointermove=e=>{
+ if(!fingers.has(e.pointerId))return;
+ if(tap&&Math.hypot(tap.x-e.clientX,tap.y-e.clientY)<6)return;
+ tap=null;const a=gesture();fingers.set(e.pointerId,e);const b=gesture();
+ adjust(b.d/a.d,b.x,b.y,b.x-a.x,b.y-a.y)
+};
+wall.onpointerup=e=>{fingers.delete(e.pointerId);if(tap?.i)selectStone(tap.i);tap=null};
+wall.onpointercancel=e=>{fingers.delete(e.pointerId);tap=null};
+function selectStone(i){
+ if(anim||done.includes(i))return;
+ selected=i;probe=0;draw();
+ if(wall.clientWidth<650&&zoom===1)focusOn(i)
+}
+// In sheared coordinates, the vertical separation of two edges is affine
+// on their common interval. A zero gap counts only if penetration follows.
+function firstContact(i,j,a){
+ const k=rad(a);
+ function edges(id){
+  const q=D.p[id].map(([x,y])=>[x+k*y,y]);
+  return q.map(([x,y],n)=>{
+   const [u,v]=q[(n+1)%q.length];
+   return {l:Math.min(x,u),r:Math.max(x,u),at:z=>y+(z-x)*(v-y)/(u-x)}
+  })
+ }
+ let best={d:Infinity,j};
+ const fixed=edges(j);
+ for(const p of edges(i))for(const q of fixed){
+  const l=Math.max(p.l,q.l),r=Math.min(p.r,q.r);if(r-l<=1e-7)continue;
+  const dl=p.at(l)-q.at(l),dr=p.at(r)-q.at(r);
+  if(Math.max(dl,dr)<=1e-6)continue;
+  const u=Math.abs(dl-dr)<1e-7?(l+r)/2:dl*dr<0?l+(r-l)*dl/(dl-dr):dl<dr?l:r;
+  const y=q.at(u),d=Math.max(0,p.at(u)-y);
+  if(d<best.d-1e-7||Math.abs(d-best.d)<1e-7&&r-l>best.span)best={j,x:u-k*y,y,d,span:r-l}
+ }
+ return best
+}
+function inspect(i,left,a){
+ const hits=blockers(a)[i].filter(j=>left.includes(j)).map(j=>firstContact(i,j,a)).sort((p,q)=>p.d-q.d);
+ const first=hits.filter(p=>p.d<=hits[0].d+1e-6);
+ let solution;
+ for(let n=0;n<=15&&solution===undefined;n++)for(const v of n?[n,-n]:[0]){
+  if(!blockers(v)[i].some(j=>left.includes(j))){solution=v;break}
+ }
+ return {hits,first,solution}
+}
+const direction=a=>a?Math.abs(a)+'° à '+(a>0?'droite':'gauche'):'0° · verticale';
+function render(left,free){
+ const i=selected,{hits,first,solution}=i?inspect(i,left,probe):{hits:[],first:[]};
+ const blocked=!!hits.length,out=Math.abs(probe)>limit;
+ $('title').textContent=i?'Bloc '+i:left.length?'Touchez une pierre':'Mur démonté';
+ $('status').textContent=i?blocked?'Bloqué':'Libre':'';
+ $('status').style.cssText=blocked?'background:#fae3d8;color:#96391f':'background:#e2eee5';
+ $('why').textContent=!i?(left.length?'Sélectionnez un bloc pour observer son trajet.':'Utilisez Remonter pour vérifier le trajet inverse.'):
+ blocked?'Le bloc '+i+' bute '+(first[0].d<1e-6?'dès le départ':'en montant')+' contre '+(first.length>1?'les blocs ':'le bloc ')+first.map(p=>p.j).join(', ')+'.'+(hits.length>first.length?' Plus loin sur le trajet théorique, '+hits.slice(first.length).map(p=>p.j).join(', ')+'.':''):
+ 'Aucun obstacle sur cette trajectoire.'+(out?' Cet angle dépasse la limite choisie.':'');
+ if(i===20&&D===data[1]&&solution===2&&probe===0)$('why').textContent+=' Le joint de gauche avance de 2 unités sur 72 vers le haut. À 1°, le décalage de 1,26 reste insuffisant.';
+ $('angle').value=probe;$('angleLabel').textContent=direction(probe);
+ for(const id of ['angle','zero','clear','focus'])$(id).disabled=!i||!!mode;
+ $('try').textContent=!i?'Angles testés par pas de 1°':solution===undefined?'Aucun passage de −15° à +15° par pas de 1°.':
+ 'Plus petit angle libre testé · '+direction(solution)+(probe!==solution?'  → Essayer':'');
+ $('try').disabled=solution===undefined||solution===probe||!!mode;
+ $('try').onclick=()=>{if(!anim){probe=solution;draw();if(innerWidth<650)$('stage').scrollIntoView({block:'start'})}};
+ $('lift').disabled=!i||blocked||!!mode;
+ $('lift').textContent=!i?'Lever la sélection':blocked?'Trajectoire bloquée':out?'Autoriser ±'+(Math.abs(probe)<=5?5:15)+'°':'Lever le bloc '+i+' ↑';
+ $('lift').onclick=()=>{if(anim)return;if(out)document.querySelector('[data-limit="'+(Math.abs(probe)<=5?5:15)+'"]').click();else take(i,false,probe)};
+ const size=frame.w*(ids.length>12?.017:.033),unit=frame.w/1000;
+ let html='<defs><pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#bb5035"/><path d="M0 0V9" stroke="#923726" stroke-width="3"/></pattern></defs>';
+ for(const n of ids){
+  const gone=done.includes(n),bad=hits.some(p=>p.j===n),active=n===i;
+  const fill=gone?'#e4e3db':active?'#e8ae54':bad?'url(#stripe)':free.includes(n)?(available[n]?'#235e92':'#15634e'):'#cfc5b2';
+  let {x,y}=bounds(n);
+  if(ids.length===35){if(n===3)y+=30;if(n===21)x-=10}if(ids.length===12&&n===9)y-=15;
+  html+='<g id="b'+n+'" '+(gone?'':'role="button" tabindex="0" aria-label="Bloc '+n+'" data-id="'+n+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStone('+n+')}"')+'><polygon stroke="#fffefa" stroke-width="'+2*unit+'" points="'+D.p[n].join(' ')+'" fill="'+fill+'"/><text x="'+x+'" y="'+y+'" font-size="'+size+'" dominant-baseline="central" text-anchor="middle" fill="'+(gone?'#a1a39b':active||(!bad&&!free.includes(n))?'#213629':'white')+'">'+n+'</text></g>'
+ }
+ if(i){
+  const {x,y}=bounds(i),k=rad(probe),len=Math.max(size*2,y-frame.t+frame.h*.1),end=x+k*len;
+  html+='<g id="overlay" pointer-events="none" fill="none">';
+  html+='<polygon points="'+D.p[i].join(' ')+'" stroke="#72480e" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  if(first.length&&first[0].d>1e-6)html+='<polygon points="'+D.p[i].join(' ')+'" transform="translate('+first[0].d*k+' '+(-first[0].d)+')" stroke="#93361e" stroke-dasharray="6 4" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  for(const [color,w] of [['white',5],['#243f36',2]])html+='<path d="M'+(x+k*size*.7)+' '+(y-size*.7)+'L'+end+' '+(y-len)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>';
+  html+='<path d="M-6 10L0 0L6 10Z" transform="translate('+end+' '+(y-len)+') rotate('+probe+') scale('+unit+')" fill="#173c35" stroke="white"/>';
+  if(len>size*3)html+='<path d="M-5 8L0 0L5 8" transform="translate('+(x+k*size*1.65)+' '+(y-size*1.65)+') rotate('+probe+') scale('+unit+')" stroke="#153c34" stroke-width="2.5"/>';
+  for(const p of first)html+='<g transform="translate('+p.x+' '+p.y+') scale('+unit+')"><circle r="8" fill="white" stroke="#802518" stroke-width="2"/><circle r="4" fill="#b83217"/></g>';
+  html+='</g>'
+ }
+ wall.innerHTML=html
+}
+$('clear').onclick=()=>{if(!anim){selected=null;probe=0;draw()}};
+$('angle').oninput=e=>{if(!anim){probe=+e.target.value;draw()}};
+$('zero').onclick=()=>{if(!anim){probe=0;draw()}};
+$('demo').onclick=()=>{
+ $('sel').selectedIndex=1;limit=0;
+ document.querySelectorAll('[data-limit]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.limit===0)));
+ init();done=D.order.slice();historyAngles=done.map(()=>0);selected=20;draw();focusOn(20)
+};
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js');
+
+function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];historyAngles=[];D=data[$('sel').selectedIndex];ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;frame={l,t,w,h}; selected=ids.includes(20)&&$('sel').selectedIndex===1?20:ids.find(i=>D.b[i].length)||ids[0];probe=0;fit();draw()}
+function draw(){
  let left=ids.filter(i=>!done.includes(i));choices(left);
  let free=left.filter(i=>available[i]!==undefined);
- let bad=hit?D.b[hit].filter(j=>left.includes(j)):free.length?[]:left.filter(i=>D.b[i].some(j=>left.includes(j)&&D.b[j].includes(i)));
- let svg=$('wall'),width=svg.viewBox.baseVal.width;
-svg.innerHTML=ids.map(i=>{let p=D.p[i],x=p.map(q=>q[0]),y=p.map(q=>q[1]),cx=(Math.min(...x)+Math.max(...x))/2,cy=(Math.min(...y)+Math.max(...y))/2;
-if(ids.length===35){if(i===3)cy+=30;if(i===21)cx-=10}if(ids.length===12&&i===9)cy-=15;
-let fill=done.includes(i)?'#e5e1d7':bad.includes(i)?'#b6522a':free.includes(i)?(available[i]?'#235e92':'#15634e'):hit===i?'#63503f':'#c6b99f';
-return '<g id="b'+i+'" onclick="take('+i+')"><polygon stroke="#f8f6f0" stroke-width="'+width*.0023+'" points="'+p.join(' ')+'" fill="'+fill+'"/><text x="'+cx+'" y="'+cy+'" font-size="'+width*(ids.length>12?.017:.033)+'" dominant-baseline="central" text-anchor="middle" fill="'+(done.includes(i)?'#b2ac9e':fill==='#c6b99f'?'#24332d':'white')+'">'+i+'</text></g>'}).join('');
-$('num').textContent=done.length+' / '+ids.length+' blocs retirés';$('fill').style.width=100*done.length/ids.length+'%';$('hist').innerHTML=done.length?'Retraits &nbsp; '+done.map((i,j)=>historyAngles[j]?'<b>'+i+' '+label(historyAngles[j])+'</b>':i).join(' · '):'Choisissez une pierre ou lancez le démontage.';
+ render(left,free);
+$('num').textContent=done.length+' / '+ids.length+' blocs retirés';$('fill').style.width=100*done.length/ids.length+'%';$('hist').innerHTML=done.length?'Retraits &nbsp; '+done.map((i,j)=>historyAngles[j]?'<b>'+i+' '+label(historyAngles[j])+'</b>':i).join(' · '):'';
 const oblique=historyAngles.filter(Boolean).length;
 $('trail').textContent=done.length?(done.length-oblique)+' à la verticale · '+oblique+' en diagonale · angle maximal utilisé '+Math.max(0,...historyAngles.map(Math.abs))+'°':'';
-$('msg').textContent=hit?'Bloc '+hit+' bloqué dans ce mode. Obstacles à la verticale : '+bad.join(', ')+'.':!left.length?'Démontage terminé. Vous pouvez rejouer la pose.':free.length?'Blocs libres   '+free.map(i=>i+(available[i]?' '+label(available[i]):'')).join('  ·  '):'Aucun retrait possible aux angles testés.'+(limit<15?' Essayez le mode '+(limit?'oblique.':'accompagné.'):'');
-$('note').textContent=($('sel').selectedIndex===4?'Tracé photographique non rectifié. ':$('sel').selectedIndex>4?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'')+(ids.length>12&&innerWidth<760?' Faites défiler le mur horizontalement.':'');
+$('msg').textContent=!left.length?'Démontage terminé. Vous pouvez rejouer la pose.':free.length?'Blocs libres   '+free.map(i=>i+(available[i]?' '+label(available[i]):'')).join('  ·  '):'Aucun retrait possible aux angles testés.'+(limit<15?' Essayez le mode '+(limit?'oblique.':'accompagné.'):'');
+$('note').textContent=($('sel').selectedIndex===4?'Tracé photographique non rectifié. ':$('sel').selectedIndex>4?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'');
 if(mode===1&&!free.length||mode===-1&&!done.length)mode=0;
-$('auto').textContent=mode?'Ⅱ Pause':'▶ Démonter';$('auto').disabled=!mode&&!free.length;$('step').disabled=!free.length||!!mode;$('undo').disabled=$('back').disabled=!done.length||!!mode}
-async function take(i,rev=false){
+$('auto').textContent=mode?'Ⅱ Pause':'▷ Démonter';$('auto').disabled=!mode&&!free.length;$('step').disabled=!free.length||!!mode;$('undo').disabled=$('back').disabled=!done.length||!!mode}
+async function take(i,rev=false,angle=available[i]){
  if(anim||i===undefined||(!rev&&done.includes(i)))return;
- if(!rev&&available[i]===undefined){draw(i);return}
- const token=gen,a=rev?historyAngles.at(-1):available[i],el=$('b'+i);
+ if(!rev&&available[i]===undefined)return;
+ const token=gen,a=rev?historyAngles.at(-1):angle,el=$('b'+i);
  el.parentNode.appendChild(el);
  el.querySelector('polygon').setAttribute('fill',a?'#235e92':'#15634e');
  el.querySelector('text').setAttribute('fill','white');
- const r=el.getBoundingClientRect(),box=$('scroll').getBoundingClientRect();
- if(r.left<box.left||r.right>box.right)$('scroll').scrollLeft+=r.left-(box.left+box.right-r.width)/2;
+ if(mode)fit();else if(zoom>1)focusOn(i);
+ $('overlay')?.remove();
+ const r=el.getBoundingClientRect();
  const dy=($('wall').getBoundingClientRect().top-r.bottom-10)/el.getScreenCTM().d,dx=-dy*Math.tan(a*Math.PI/180);
  const frames=[{transform:'translate(0px,0px)'},{transform:'translate('+dx+'px,'+dy+'px)'}];
  $('msg').textContent=(rev?'Pose':'Levage')+' du bloc '+i+'   '+label(rev?-a:a).replace('↑',rev?'↓':'↑').replace('↖',rev?'↙':'↖').replace('↗',rev?'↘':'↗');
@@ -92,12 +251,12 @@ async function take(i,rev=false){
  try{await anim.finished}catch{return}
  if(gen!==token)return;
  anim=null;
- if(rev){done.pop();historyAngles.pop()}else{done.push(i);historyAngles.push(a)}
+ if(rev){done.pop();historyAngles.pop()}else{done.push(i);historyAngles.push(a);if(selected===i){selected=null;probe=0}}
  draw();if(mode)advance()
 }
 function advance(){if(mode===-1)take(done.at(-1),true);else take(nextId)}
 $('auto').onclick=()=>{if(mode){mode=0;$('auto').textContent='Fin du geste…';return}if(!anim){mode=1;draw();advance()}};
-$('step').onclick=advance;$('undo').onclick=()=>take(done.at(-1),true);$('back').onclick=()=>{if(!anim){mode=-1;draw();advance()}};$('reset').onclick=init;$('sel').onchange=init;init();
+$('step').onclick=advance;$('undo').onclick=()=>take(done.at(-1),true);$('back').onclick=()=>{if(!anim){mode=-1;draw();advance()}};$('reset').onclick=init;$('sel').onchange=init;$('sel').selectedIndex=1;init();
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D.p)],{type:'application/json'}));a.download='facade.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('file').onchange=async e=>{try{
 let file=e.target.files[0];if(!file||file.size>200000)throw Error();let p=JSON.parse(await file.text()),ks=Object.keys(p),edges={},b={},n=0;
@@ -109,3 +268,4 @@ for(let i of ks)for(let j of ks)if(i!==j&&edges[i].some(([l,r,x,y,m])=>edges[j].
 let order=[];while(true){let i=ks.map(Number).find(i=>!order.includes(i)&&b[i].every(j=>order.includes(j)));if(!i)break;order.push(i)}
 data[5]={p,b,order};$('sel').options[5]=new Option('Import · '+file.name,'5');$('sel').selectedIndex=5;init();$('err').textContent='Tracé chargé. Vérifiez visuellement les contours.'}catch{$('err').textContent='Fichier invalide ou trop grand. Limites de 150 blocs et 2 200 sommets.'}e.target.value=''}
 </script></html>
+

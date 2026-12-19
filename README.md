@@ -17,3 +17,9 @@ Importer un JSON comme exemple.json pour calculer les obstacles d'une nouvelle f
 Le mode strict impose la verticale. Les modes accompagné (±5°) et oblique (±15°) autorisent une translation rectiligne vers le haut, sans rotation. Le navigateur teste la verticale puis les angles entiers par écart croissant, vers la droite puis vers la gauche. Pour chaque direction, il transforme les coordonnées par x′ = x + y tan(θ) afin de ramener le contrôle des obstacles à un balayage vertical. Le remontage reprend les trajectoires en sens inverse. Le dénombrement des ordres concerne uniquement la verticale stricte.
 
 Pour reproduire le test, choisir le tracé détaillé de Sacsayhuamán et lancer le démontage à 0°. Après 8 retraits, passer à ±5° et relancer. Les 35 blocs sortent, dont quatre en diagonale dans cet ordre automatique. Ce résultat porte sur les silhouettes en deux dimensions et les angles échantillonnés.
+
+
+## V0.3 • Comprendre les blocages
+La sélection est distincte du levage. Le curseur teste une direction signée, indépendamment du plafond du mode automatique. Le bouton « Étudier le bloc 20 après 8 retraits » réinitialise la vue sur cet exemple. Les hachures identifient les obstacles sur le trajet entier. Un anneau par premier obstacle indique un point représentatif du contact. Dans le repère cisaillé, la différence de hauteur entre deux segments est affine sur leur intervalle commun. On en minimise la partie positive en excluant les contacts sans pénétration. Les tolérances du moteur sont de 1e-7 en largeur et 1e-6 en hauteur dans les unités du tracé.
+
+Sur HTTPS ou localhost, le service worker conserve la page et les icônes pour une réouverture hors connexion après chargement complet. La partie en cours reste en mémoire vive. Pour tester, lancer python3 build.py puis python3 -m http.server 8080 et, depuis un autre terminal, python3 test_v03.py avec Playwright et Chromium installés. La variable CHROME permet de préciser le chemin de Chromium.
