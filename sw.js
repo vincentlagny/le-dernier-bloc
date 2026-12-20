@@ -1,5 +1,5 @@
-const cacheName='dernier-bloc-v0.4b-profils-2';
-const assets=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./plan-1865.jpg','./plan-2008.jpg','./lipa-19bc.jpg',...Array.from({length:10},(_,i)=>'./profils/figure-'+(14+i)+'.jpg')];
+const cacheName='dernier-bloc-v0.4b-moulage-1';
+const assets=['./moulage.html','./moulage.js','./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./plan-1865.jpg','./plan-2008.jpg','./lipa-19bc.jpg',...Array.from({length:10},(_,i)=>'./profils/figure-'+(14+i)+'.jpg')];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('dernier-bloc-')&&key!==cacheName)await caches.delete(key);
@@ -18,3 +18,4 @@ self.addEventListener('fetch',event=>{
   }catch{return cache.match(url.origin+url.pathname)}
  })())
 });
+

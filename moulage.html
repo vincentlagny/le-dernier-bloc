@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moulage · Le dernier bloc</title>
+<meta name="theme-color" content="#154f40"><link rel="manifest" href="./manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{background:#f7f6f0;color:#163d35;font:16px/1.5 Arial,sans-serif;max-width:930px;margin:auto;padding:24px 4% 48px;font-variant-numeric:tabular-nums}
+header,.row,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+a,button,select{color:inherit}
+header a{display:flex;gap:12px;align-items:center;text-decoration:none}
+h1,h2{font:normal 2.45rem Georgia;margin:0;letter-spacing:-.03em}
+h2{font-size:1.55rem}
+small{font:bold .7rem Arial;letter-spacing:1.5px;text-transform:uppercase;color:#547269}
+section{background:#fffefa;border:1px solid #d6dacd;border-radius:16px;padding:clamp(14px,3vw,26px);margin:16px 0}
+button,select{cursor:pointer;background:#fffefa;border:1px solid #bccbbf;border-radius:9px;font:inherit;padding:8px 12px;min-height:44px}
+button:disabled{opacity:.45;cursor:default}
+#start,button[aria-pressed=true]{background:#154f40;color:white;border-color:#154f40}
+#status{border-radius:20px;background:#e1ede4;padding:4px 12px;font-size:.88rem}
+.actions{margin-top:14px;gap:6px}
+.actions button{flex:auto}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 0;gap:18px 8px}
+.metrics b{display:block;font:normal clamp(1.3rem,3vw,1.8rem) Georgia;overflow-wrap:anywhere;color:#163d35}
+.metrics,#caption,.note,details{font-size:.91rem;color:#48645c}
+#rate{color:#96401e}
+.line{display:grid;grid-template-columns:5em 1fr minmax(5em,auto) 5em;gap:6px;text-align:right;align-items:center;margin-top:12px;font-size:.93rem}
+.line span:first-child{text-align:left}
+.track{background:#edf0e9;border-radius:6px;overflow:hidden;height:10px}
+.track i{display:block;height:100%;background:#246c57}
+#bars .line:last-child i{background:#ad522d}
+svg{display:block;width:100%;margin:16px 0}
+article{max-width:74ch;margin:30px auto}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:600px){.metrics{grid-template-columns:1fr 1fr}.line{grid-template-columns:4.4em 1fr auto 4.65em;font-size:.83rem}button{padding:7px 9px;font-size:.9rem}h1{font-size:2rem}}
+</style></head>
+<body>
+<header class="row"><a href="./" aria-label="Le dernier bloc, retour au levage"><img src="./icon-192.png" width="46" height="46" alt=""><div><small>Le dernier bloc</small><h1>Moulage</h1></div></a><a href="./">← Levage</a></header>
+<main>
+<p>Quatre rangs de six blocs moulés sur place. Combien de murs peut-on démonter en privilégiant le levage vertical ?</p>
+<section>
+<div class="row"><label>Écart maximal à la verticale <select id="limit"></select></label><span id="status" role="status">Prêt</span></div>
+<div class="actions"><button id="start">Démarrer</button><button id="pause" disabled>Pause</button><button id="stop" disabled>Stop</button></div>
+<div class="metrics">
+<div>Murs générés<b id="walls">0</b></div><div>Blocs générés<b id="blocks">0</b></div><div>Temps actif<b id="time">00:00:00</b></div>
+<div>Murs bloqués<b id="blocked">0</b></div><div>Taux de blocage<b id="rate">…</b></div><div>Murs par seconde<b id="speed">0</b></div>
+</div>
+</section>
+<section id="viewer" hidden>
+<div class="row"><h2 id="title"></h2><button id="save">Exporter en JSON</button></div>
+<div class="actions"><button id="last">Mur actuel</button><button id="blockedWall">Dernier bloqué</button><button id="success">Dernier démonté</button></div>
+<svg viewBox="-4 -4 848 408" role="img" aria-labelledby="title caption" id="wall"></svg>
+<div id="caption"></div>
+<details><summary>Ordre de levage et angles</summary><p id="moves"></p></details>
+<p class="note">Dans Levage, ouvrez « Ajouter un relevé de façade » et chargez le JSON. Réglez le même angle maximal.</p>
+</section>
+<section>
+<h2>Angles de levage</h2>
+<p class="note">Part de tous les blocs générés, gauche et droite confondues. Les blocs restants sont comptés à part.</p>
+<div id="bars"></div>
+<p class="note" id="hint">Pause ou Stop affiche le dernier mur calculé. Aucun dessin pendant le calcul.</p>
+</section>
+<article>
+<h2>Que nous apprend un blocage ?</h2>
+<p>Si l’on assemble des blocs déjà façonnés, on peut en théorie refaire les gestes de pose en sens inverse, puis remonter le mur autant de fois qu’on le souhaite, à géométrie inchangée. Il faut pour cela autoriser les mêmes mouvements qu’à la construction.</p>
+<p>Lors d’un moulage sur place, par exemple avec un géopolymère, la matière peut épouser un creux avant de durcir. Deux blocs pourraient ainsi s’emboîter sans qu’il soit possible de les séparer intacts. Un seul assemblage résistant à tous les ordres et à toutes les trajectoires physiquement possibles serait un indice en faveur de cette hypothèse.</p>
+<p>Ici, « bloqué » signifie que le démontage reste incomplet en façade, une pierre à la fois, sans rotation, dans les directions testées. Une sortie vers l’avant ou une inclinaison intermédiaire pourrait changer le résultat. Le calcul porte sur la géométrie, sans modéliser la chimie, l’adhérence ni les efforts.</p>
+<p>Une réversibilité fréquente sur des murs réels favoriserait l’hypothèse d’un assemblage mécanique si des témoins moulés comparables se bloquaient nettement plus souvent. Les taux affichés dépendent des formes choisies pour cette expérience.</p>
+<details><summary>Comment reproduire l’expérience ?</summary>
+<p>Le coffrage alterne les joints entre rangs. Les blocs sont coulés de gauche à droite, du bas vers le haut, contre les contours déjà formés. Pour un module de 140 × 100 unités, les joints sont décalés de ±22 selon le rang, avec une variation aléatoire de ±10. Leur sommet dévie de ±5 au plus. Les lits intérieurs varient de ±10 en hauteur. Chaque joint latéral intérieur a 6 % de chances de présenter un coude de 2 à 5 unités à mi-hauteur. Ces choix sont exploratoires.</p>
+<p>Une fois le mur complet, on cherche un retrait à 0°, puis à 1° vers la droite et la gauche, et ainsi de suite jusqu’au plafond. À égalité de direction, le premier numéro libre sort. Chaque retrait relance la recherche à 0°. Les angles indiquent le minimum au moment du retrait. Un autre ordre pourrait modifier leur répartition.</p>
+<p>Retirer une pierre ne peut que libérer des trajectoires. Si aucun retrait ne reste possible, changer l’ordre ne suffirait donc pas à vider le mur dans ce modèle. Chaque trajet est vérifié en sens inverse pour la repose, y compris en cas de démontage partiel.</p>
+</details>
+</article></main>
+<script>
+const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('fr-FR');
+const pct=(n,total)=>total?(100*n/total).toFixed(2).replace('.',',')+' %':'…';
+for(let n=0;n<=15;n++)$('limit').add(new Option(n+'°',n,n===3,n===3));
+let worker,state='ready',samples,current,cap;
+function bars(limit){
+ $('bars').innerHTML=Array.from({length:limit+2},(_,n)=>
+ '<div class="line"><span>'+(n>limit?'Restants':n+'°')+'</span><div class="track"><i style="width:0"></i></div><span>0</span><strong>…</strong></div>').join('');
+}
+$('limit').onchange=()=>{if(state==='ready')bars(+$('limit').value)};
+bars(3);
+function paint({stats:s,ms}){
+ const total=s.walls*24;
+ for(const [key,n] of Object.entries({walls:s.walls,blocks:total,blocked:s.blocked,speed:Math.round(s.walls*1000/(ms||1))}))$(key).textContent=fmt.format(n);
+ $('rate').textContent=pct(s.blocked,s.walls);
+ $('time').textContent=[ms/3600000,ms/60000%60,ms/1000%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+ [...s.counts,s.remaining].forEach((n,i)=>{
+  const row=$('bars').children[i].children;
+  row[1].firstChild.style.width=(100*n/(total||1))+'%';
+  row[2].textContent=fmt.format(n);row[3].textContent=pct(n,total);
+ });
+}
+const choices={last:'last',blockedWall:'blocked',success:'success'};
+function inspect(id){
+ current=samples[choices[id]];
+ for(const k in choices){
+  $(k).disabled=!samples[choices[k]];
+  $(k).setAttribute('aria-pressed',String(k===id));
+ }
+ $('title').textContent='Mur n° '+fmt.format(current.number)+' · '+cap+'° max.';
+ $('wall').innerHTML=current.blocks.map((p,i)=>{
+  const stuck=current.left&(1<<i),x=p.map(v=>v[0]),y=p.map(v=>v[1]);
+  const mid=a=>(Math.min(...a)+Math.max(...a))/2;
+  return '<polygon points="'+p.join(' ')+'" stroke="#fffefa" stroke-width="3" fill="'+(stuck?'#a34722':'#cfe4d6')+'"/><text x="'+mid(x)+'" y="'+(mid(y)+10)+'" text-anchor="middle" font-size="29" fill="'+(stuck?'white':'#163d35')+'">'+(i+1)+'</text>';
+ }).join('');
+ $('caption').textContent=current.left?(24-current.moves.length)+' blocs restants en brun. En vert, les blocs retirés puis reposés.':'Les 24 blocs ont été retirés puis reposés.';
+ $('moves').textContent=current.moves.map(([i,d])=>(i+1)+' ('+(d?d%2?'↗ ':'↖ ':'↑ ')+Math.ceil(d/2)+'°)').join(' · ')||'Aucun retrait possible.';
+}
+for(const id in choices)$(id).onclick=()=>inspect(id);
+$('save').onclick=()=>{
+ const json=JSON.stringify(Object.fromEntries(current.blocks.map((p,i)=>[i+1,p])));
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+ link.download='mur-'+current.number+'-'+cap+'deg.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+function controls(next){
+ state=next;
+ $('status').textContent={running:'Calcul en cours',paused:'En pause',stopped:'Arrêté',error:'Calcul interrompu'}[state];
+ $('limit').disabled=state==='running'||state==='paused';
+ $('start').disabled=state==='running';
+ $('start').textContent=state==='paused'?'Reprendre':state==='stopped'?'Nouvelle série':'Démarrer';
+ $('pause').disabled=state!=='running';
+ $('stop').disabled=state!=='running'&&state!=='paused';
+ $('viewer').hidden=state!=='paused'&&state!=='stopped';
+}
+function fail(){worker?.terminate();controls('error');$('hint').textContent='Calcul interrompu. Rechargez la page pour réessayer.'}
+$('start').onclick=()=>{
+ const resume=state==='paused';
+ if(!resume){
+  cap=+$('limit').value;bars(cap);
+  paint({stats:{walls:0,blocked:0,counts:Array(cap+1).fill(0),remaining:0},ms:0});
+  try{worker=new Worker('./moulage.js')}catch{return fail()}
+  worker.onerror=fail;
+  worker.onmessage=({data})=>{
+   paint(data);
+   if(data.state==='running')return;
+   samples=data;controls(data.state);inspect('last');
+   if(state==='stopped')worker.terminate();
+  };
+ }
+ controls('running');
+ $('hint').textContent='Série à '+cap+'° maximum. Pause ou Stop affiche le mur courant. Une nouvelle série remet les compteurs à zéro.';
+ worker.postMessage({command:resume?'resume':'start',limit:cap});
+};
+function halt(command){
+ $('pause').disabled=$('stop').disabled=$('start').disabled=true;
+ worker.postMessage({command});
+}
+$('pause').onclick=()=>halt('paused');
+$('stop').onclick=()=>halt('stopped');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+</script></body></html>
