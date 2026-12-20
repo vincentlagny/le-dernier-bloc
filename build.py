@@ -31,5 +31,12 @@ for profile,d in panels:
  n=len(ids)
  options.append(f'<option>{label} · {n} blocs</option>')
  rows.append(f'<tr><th scope="row">{label} · schéma</th><td>{n-len(z)} / {n}</td><td>{result}</td></tr>')
-open('index.html','w').write(open('source.htm').read().replace('LANGUAGEHERE',open('languages.js').read()).replace('PROFILEOPTIONS',''.join(options)).replace('PROFILEROWS',''.join(rows)).replace('PHOTOHERE','data:image/jpeg;base64,'+__import__('base64').b64encode(open('cusco.jpg','rb').read()).decode()).replace('DATAHERE',json.dumps(dat)))
+from history import history
+from pathlib import Path
+version, timeline, notes = history()
+languages = Path('languages.js').read_text().replace('const translations={', 'const translations={' + json.dumps(notes,ensure_ascii=False).replace('<',r'\u003c')[1:-1] + ',')
+template = Path('source.htm').read_text().replace('VERSIONHERE',version).replace('HISTORYHERE',timeline)
+worker = Path('sw.js')
+worker.write_text("const cacheName='dernier-bloc-" + version.lower() + "';\n" + worker.read_text().split('\n',1)[1])
+open('index.html','w').write(template.replace('LANGUAGEHERE',languages).replace('PROFILEOPTIONS',''.join(options)).replace('PROFILEROWS',''.join(rows)).replace('PHOTOHERE','data:image/jpeg;base64,'+__import__('base64').b64encode(open('cusco.jpg','rb').read()).decode()).replace('DATAHERE',json.dumps(dat)))
 open('exemple.json','w').write(json.dumps(dat[0]['p']))

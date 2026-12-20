@@ -1,0 +1,42 @@
+[
+  {
+    "version": "V0.4c",
+    "date": "2026-12-20",
+    "changes": [
+      ["Le menu du logo donne accès à l’historique. Le numéro en haut de l’écran identifie la version que vous consultez.", "Open the logo menu to see the version history. The number at the top of the screen identifies the version you are using.", "El menú del logotipo da acceso al historial. El número en la parte superior de la pantalla identifica la versión que estás usando."]
+    ]
+  },
+  {
+    "version": "V0.4b",
+    "date": "2026-12-19",
+    "until": "2026-12-20",
+    "changes": [
+      ["Comparaison de cinq tracés et ajout de dix profils photographiques des trois remparts de Sacsayhuamán. Chacun dispose de sa propre simulation exploratoire.", "Compare five drawings and explore ten new photographic profiles of the three ramparts at Sacsayhuamán. Each profile has its own experimental simulation.", "Se pueden comparar cinco trazados y explorar diez perfiles fotográficos de los tres baluartes de Sacsayhuamán. Cada perfil cuenta con su propia simulación exploratoria."],
+      ["Le démonstrateur devient « Levage ». La page « Moulage » permet de générer des murs et de les tester dans Levage.", "The simulator is now called Lifting. The Casting page lets you generate walls and test them in Lifting.", "El simulador pasa a llamarse «Izaje». La página «Moldeo» permite generar muros y probarlos en Izaje."],
+      ["Le site est disponible en français, en anglais britannique et en espagnol du Pérou. La page « La démarche » présente la méthode et ses limites.", "The site is available in French, British English and Peruvian Spanish. “Our approach” explains the method and its limitations.", "El sitio está disponible en francés, inglés británico y español del Perú. La página «El método» explica el procedimiento y sus límites."],
+      ["La page « Le fer » a été publiée puis retirée pour recentrer le site sur la réversibilité mécanique.", "The Iron page was published and later withdrawn to keep the focus on mechanical reversibility.", "Se publicó y luego se retiró la página «El hierro» para mantener el enfoque en la reversibilidad mecánica."]
+    ]
+  },
+  {
+    "version": "V0.4",
+    "date": "2026-12-19",
+    "changes": [
+      ["Un curseur de 0° à 15° permet de mesurer l’effet de l’inclinaison. Le graphique indique le nombre de blocs libérés et le simulateur recherche le plus petit angle entier suffisant.", "A slider from 0° to 15° lets you explore the effect of tilt. The chart shows how many blocks can be removed and the simulator finds the smallest sufficient whole-degree angle.", "Un control de 0° a 15° permite medir el efecto de la inclinación. El gráfico muestra cuántos bloques se pueden retirar y el simulador busca el menor ángulo entero suficiente."],
+      ["Le logo ouvre un menu avec une présentation et un guide d’installation sur smartphone. Ajout du tracé de 40 blocs de Lipa et de ses collègues.", "The logo opens a menu with an introduction and a smartphone installation guide. A 40-block drawing by Lipa and colleagues was added.", "El logotipo abre un menú con una presentación y una guía de instalación en el celular. Se añadió el trazado de 40 bloques de Lipa y su equipo."]
+    ]
+  },
+  {
+    "version": "V0.3",
+    "date": "2026-12-19",
+    "changes": [
+      ["Sélectionnez une pierre pour voir sa trajectoire, les obstacles et le point de collision. Le simulateur fonctionne aussi hors connexion après une première visite.", "Select a stone to see its path, obstacles and point of collision. The simulator also works offline after your first visit.", "Selecciona una piedra para ver su trayectoria, los obstáculos y el punto de colisión. El simulador también funciona sin conexión después de la primera visita."]
+    ]
+  },
+  {
+    "version": null,
+    "date": "2026-12-19",
+    "changes": [
+      ["Les premiers essais portent sur le levage vertical. Deux modes inclinés, à ±5° et ±15°, puis le remontage animé viennent compléter la simulation.", "The first tests explored vertical lifting. Two inclined modes, ±5° and ±15°, and animated reassembly followed.", "Las primeras pruebas exploraron el izaje vertical. Luego se incorporaron dos modos inclinados, de ±5° y ±15°, y el rearmado animado."]
+    ]
+  }
+]

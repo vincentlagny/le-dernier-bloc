@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123f37"><title>Le dernier bloc · Mesurer les angles · V0.4b</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123f37"><title>Le dernier bloc · Mesurer les angles · VERSIONHERE</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1320px;padding:24px 4%;font:.9375rem/1.45 Arial,sans-serif;background:#f7f6f0;color:#163d35}
@@ -63,6 +63,16 @@ body{overflow-wrap:anywhere}
 #rubriques :is(button,a):hover,#rubriques :is(button,a):focus-visible{background:#edf1e9}
 #rubriques [aria-current]{font-weight:bold;background:#e1ede4}
 .info{width:min(33rem,92vw);padding:clamp(16px,5vw,30px);line-height:1.55;max-height:88vh}
+#versions{width:min(39rem,94vw);padding-block:0}
+#versions h2,#versions form{position:sticky;background:#fffefa;margin:0;padding:14px 0}
+#versions h2{top:0;border-bottom:1px solid #d6dacd}
+#versions form{bottom:0}
+#versions h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0}
+#versions small{font:normal .82rem Arial;letter-spacing:0;color:#526960}
+#versions section{padding:16px 0;margin:0;border:0;border-radius:0;border-bottom:1px solid #d6dacd}
+#versions section:first-of-type span{background:#154f40;color:white;padding:2px 10px;border-radius:6px}
+#versions ul{padding-left:1.15em;margin:.45em 0 0}
+#versions li+li{margin-top:.55em}
 .info::backdrop{background:#0b302b85}
 .info h2{font-size:1.6rem;line-height:1.15}
 .info h3{margin:1.25em 0 .25em;font-size:1.05rem}
@@ -110,8 +120,9 @@ header>div.row{max-width:100%}
 <a href="./demarche.html">La démarche</a>
 <button aria-current="page">Levage</button>
 <button onclick="location.href='./moulage.html'">Moulage</button>
+<button data-panel="versions">Historique des versions</button>
 <button data-panel="installation">Installation sur smartphone</button>
-</div></div><div><small>Atelier de levage · <span style="text-transform:none">V0.4b</span></small><h1>Le dernier bloc</h1></div></div></header>
+</div></div><div><small>Atelier de levage · <span style="text-transform:none">VERSIONHERE</span></small><h1>Le dernier bloc</h1></div></div></header>
 <dialog class="info" id="presentation" aria-labelledby="titrePresentation">
 <h2 id="titrePresentation" tabindex="-1" autofocus>Présentation</h2>
 <h3>Tout commence avec Inka Enigma</h3>
@@ -121,6 +132,11 @@ header>div.row{max-width:100%}
 <p>Si l’on pouvait refaire le geste à l’envers, cette pierre serait la première à sortir. De cette idée est né <em>Le dernier bloc</em>, une expérience indépendante proposée par Vincent Lagny.</p>
 <p>Essayez de démonter le mur à la verticale, une pierre à la fois, sans la tourner. Si elle bute, inclinez légèrement le levage. Puis remontez le mur en inversant les gestes.</p>
 <p>Le tracé de façade permet de tester un ordre de pose possible en deux dimensions. À lui seul, il ne permet pas de trancher entre assemblage de blocs et moulage sur place.</p>
+<form method="dialog"><button>Retour au démonstrateur</button></form>
+</dialog>
+<dialog class="info" id="versions" aria-labelledby="titreVersions">
+<h2 id="titreVersions" tabindex="-1" autofocus>Historique des versions</h2>
+HISTORYHERE
 <form method="dialog"><button>Retour au démonstrateur</button></form>
 </dialog>
 <dialog class="info" id="installation" aria-labelledby="titreInstallation">

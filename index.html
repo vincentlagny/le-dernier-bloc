@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123f37"><title>Le dernier bloc · Mesurer les angles · V0.4b</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123f37"><title>Le dernier bloc · Mesurer les angles · V0.4c</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1320px;padding:24px 4%;font:.9375rem/1.45 Arial,sans-serif;background:#f7f6f0;color:#163d35}
@@ -63,6 +63,16 @@ body{overflow-wrap:anywhere}
 #rubriques :is(button,a):hover,#rubriques :is(button,a):focus-visible{background:#edf1e9}
 #rubriques [aria-current]{font-weight:bold;background:#e1ede4}
 .info{width:min(33rem,92vw);padding:clamp(16px,5vw,30px);line-height:1.55;max-height:88vh}
+#versions{width:min(39rem,94vw);padding-block:0}
+#versions h2,#versions form{position:sticky;background:#fffefa;margin:0;padding:14px 0}
+#versions h2{top:0;border-bottom:1px solid #d6dacd}
+#versions form{bottom:0}
+#versions h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0}
+#versions small{font:normal .82rem Arial;letter-spacing:0;color:#526960}
+#versions section{padding:16px 0;margin:0;border:0;border-radius:0;border-bottom:1px solid #d6dacd}
+#versions section:first-of-type span{background:#154f40;color:white;padding:2px 10px;border-radius:6px}
+#versions ul{padding-left:1.15em;margin:.45em 0 0}
+#versions li+li{margin-top:.55em}
 .info::backdrop{background:#0b302b85}
 .info h2{font-size:1.6rem;line-height:1.15}
 .info h3{margin:1.25em 0 .25em;font-size:1.05rem}
@@ -110,8 +120,9 @@ header>div.row{max-width:100%}
 <a href="./demarche.html">La démarche</a>
 <button aria-current="page">Levage</button>
 <button onclick="location.href='./moulage.html'">Moulage</button>
+<button data-panel="versions">Historique des versions</button>
 <button data-panel="installation">Installation sur smartphone</button>
-</div></div><div><small>Atelier de levage · <span style="text-transform:none">V0.4b</span></small><h1>Le dernier bloc</h1></div></div></header>
+</div></div><div><small>Atelier de levage · <span style="text-transform:none">V0.4c</span></small><h1>Le dernier bloc</h1></div></div></header>
 <dialog class="info" id="presentation" aria-labelledby="titrePresentation">
 <h2 id="titrePresentation" tabindex="-1" autofocus>Présentation</h2>
 <h3>Tout commence avec Inka Enigma</h3>
@@ -121,6 +132,15 @@ header>div.row{max-width:100%}
 <p>Si l’on pouvait refaire le geste à l’envers, cette pierre serait la première à sortir. De cette idée est né <em>Le dernier bloc</em>, une expérience indépendante proposée par Vincent Lagny.</p>
 <p>Essayez de démonter le mur à la verticale, une pierre à la fois, sans la tourner. Si elle bute, inclinez légèrement le levage. Puis remontez le mur en inversant les gestes.</p>
 <p>Le tracé de façade permet de tester un ordre de pose possible en deux dimensions. À lui seul, il ne permet pas de trancher entre assemblage de blocs et moulage sur place.</p>
+<form method="dialog"><button>Retour au démonstrateur</button></form>
+</dialog>
+<dialog class="info" id="versions" aria-labelledby="titreVersions">
+<h2 id="titreVersions" tabindex="-1" autofocus>Historique des versions</h2>
+<section><h3><span>V0.4c</span> <small>20/12/2026</small></h3><ul><li>Le menu du logo donne accès à l’historique. Le numéro en haut de l’écran identifie la version que vous consultez.</li></ul></section>
+<section><h3><span>V0.4b</span> <small>19/12/2026 → 20/12/2026</small></h3><ul><li>Comparaison de cinq tracés et ajout de dix profils photographiques des trois remparts de Sacsayhuamán. Chacun dispose de sa propre simulation exploratoire.</li><li>Le démonstrateur devient « Levage ». La page « Moulage » permet de générer des murs et de les tester dans Levage.</li><li>Le site est disponible en français, en anglais britannique et en espagnol du Pérou. La page « La démarche » présente la méthode et ses limites.</li><li>La page « Le fer » a été publiée puis retirée pour recentrer le site sur la réversibilité mécanique.</li></ul></section>
+<section><h3><span>V0.4</span> <small>19/12/2026</small></h3><ul><li>Un curseur de 0° à 15° permet de mesurer l’effet de l’inclinaison. Le graphique indique le nombre de blocs libérés et le simulateur recherche le plus petit angle entier suffisant.</li><li>Le logo ouvre un menu avec une présentation et un guide d’installation sur smartphone. Ajout du tracé de 40 blocs de Lipa et de ses collègues.</li></ul></section>
+<section><h3><span>V0.3</span> <small>19/12/2026</small></h3><ul><li>Sélectionnez une pierre pour voir sa trajectoire, les obstacles et le point de collision. Le simulateur fonctionne aussi hors connexion après une première visite.</li></ul></section>
+<section><h3><span>Premières publications</span> <small>19/12/2026</small></h3><ul><li>Les premiers essais portent sur le levage vertical. Deux modes inclinés, à ±5° et ±15°, puis le remontage animé viennent compléter la simulation.</li></ul></section>
 <form method="dialog"><button>Retour au démonstrateur</button></form>
 </dialog>
 <dialog class="info" id="installation" aria-labelledby="titreInstallation">
@@ -238,7 +258,9 @@ header>div.row{max-width:100%}
 <details><summary>Ajouter un relevé de façade</summary><p>Charger un fichier JSON associant chaque numéro de pierre à une liste ordonnée de sommets [x,y], axe vertical orienté vers le bas. Utiliser des polygones simples sans recouvrement, avec des arêtes communes exactement superposées.</p><button onclick="document.getElementById('file').click()">Importer un relevé JSON</button><input hidden type="file" id="file" aria-label="Importer un relevé JSON" accept=".json"><button id="save">Exporter le tracé</button><p id="err"></p></details>
 <footer>Vincent Lagny · Expérience de levage en deux dimensions</footer>
 <script>// French source text → British English, Peruvian Spanish. Inline in index.html via build.py.
-const translations={
+const translations={"Le menu du logo donne accès à l’historique. Le numéro en haut de l’écran identifie la version que vous consultez.": ["Open the logo menu to see the version history. The number at the top of the screen identifies the version you are using.", "El menú del logotipo da acceso al historial. El número en la parte superior de la pantalla identifica la versión que estás usando."], "Comparaison de cinq tracés et ajout de dix profils photographiques des trois remparts de Sacsayhuamán. Chacun dispose de sa propre simulation exploratoire.": ["Compare five drawings and explore ten new photographic profiles of the three ramparts at Sacsayhuamán. Each profile has its own experimental simulation.", "Se pueden comparar cinco trazados y explorar diez perfiles fotográficos de los tres baluartes de Sacsayhuamán. Cada perfil cuenta con su propia simulación exploratoria."], "Le démonstrateur devient « Levage ». La page « Moulage » permet de générer des murs et de les tester dans Levage.": ["The simulator is now called Lifting. The Casting page lets you generate walls and test them in Lifting.", "El simulador pasa a llamarse «Izaje». La página «Moldeo» permite generar muros y probarlos en Izaje."], "Le site est disponible en français, en anglais britannique et en espagnol du Pérou. La page « La démarche » présente la méthode et ses limites.": ["The site is available in French, British English and Peruvian Spanish. “Our approach” explains the method and its limitations.", "El sitio está disponible en francés, inglés británico y español del Perú. La página «El método» explica el procedimiento y sus límites."], "La page « Le fer » a été publiée puis retirée pour recentrer le site sur la réversibilité mécanique.": ["The Iron page was published and later withdrawn to keep the focus on mechanical reversibility.", "Se publicó y luego se retiró la página «El hierro» para mantener el enfoque en la reversibilidad mecánica."], "Un curseur de 0° à 15° permet de mesurer l’effet de l’inclinaison. Le graphique indique le nombre de blocs libérés et le simulateur recherche le plus petit angle entier suffisant.": ["A slider from 0° to 15° lets you explore the effect of tilt. The chart shows how many blocks can be removed and the simulator finds the smallest sufficient whole-degree angle.", "Un control de 0° a 15° permite medir el efecto de la inclinación. El gráfico muestra cuántos bloques se pueden retirar y el simulador busca el menor ángulo entero suficiente."], "Le logo ouvre un menu avec une présentation et un guide d’installation sur smartphone. Ajout du tracé de 40 blocs de Lipa et de ses collègues.": ["The logo opens a menu with an introduction and a smartphone installation guide. A 40-block drawing by Lipa and colleagues was added.", "El logotipo abre un menú con una presentación y una guía de instalación en el celular. Se añadió el trazado de 40 bloques de Lipa y su equipo."], "Sélectionnez une pierre pour voir sa trajectoire, les obstacles et le point de collision. Le simulateur fonctionne aussi hors connexion après une première visite.": ["Select a stone to see its path, obstacles and point of collision. The simulator also works offline after your first visit.", "Selecciona una piedra para ver su trayectoria, los obstáculos y el punto de colisión. El simulador también funciona sin conexión después de la primera visita."], "Les premiers essais portent sur le levage vertical. Deux modes inclinés, à ±5° et ±15°, puis le remontage animé viennent compléter la simulation.": ["The first tests explored vertical lifting. Two inclined modes, ±5° and ±15°, and animated reassembly followed.", "Las primeras pruebas exploraron el izaje vertical. Luego se incorporaron dos modos inclinados, de ±5° y ±15°, y el rearmado animado."],
+ "Historique des versions": ["Version history", "Historial de versiones"],
+ "Premières publications": ["First releases", "Primeras publicaciones"],
  "La démarche · Le dernier bloc": ["Our approach · The Last Block", "El método · El último bloque"],
  "La démarche": ["Our approach", "El método"],
  "Si ces pierres avaient été moulées sur place, pourrait-on démonter le mur ?": ["If these blocks had been cast in place, could we take the wall apart?", "Si estos bloques se hubieran moldeado en el lugar, ¿podríamos desmontar el muro?"],
@@ -261,7 +283,7 @@ const translations={
  "Les 36,35 % dépendent des formes générées et du seuil de 3°. Ils ne donnent aucune probabilité de moulage pour un mur inca. Il faudrait comparer, à angle égal, des murs de complexité voisine dont le procédé de construction est connu, puis vérifier les trajectoires sur des relevés 3D des faces de contact.": ["The 36.35% depends on the shapes generated and the 3° limit. It tells us nothing about the probability that a particular Inca wall was cast. We need to compare walls of similar complexity built by known methods at the same lifting limit, then check paths against 3D surveys of the contact surfaces.", "El 36,35 % depende de las formas generadas y del límite de 3°. No indica la probabilidad de que un muro inca haya sido moldeado. Habría que comparar, con el mismo límite angular, muros de complejidad similar construidos con técnicas conocidas y luego verificar las trayectorias con levantamientos 3D de las superficies de contacto."],
  "Si aucun ordre ni aucun mouvement physiquement possible ne permettait de séparer les blocs intacts, cela fragiliserait l’hypothèse d’une pose de pierres déjà façonnées à leur forme actuelle. Il resterait à examiner le moulage et d’autres explications, comme une retouche après la pose.": ["If no physically possible sequence or movement could separate the intact blocks, that would weaken the idea that they were laid in their present shape. Casting and other explanations, such as reshaping after placement, would still need investigation.", "Si ningún orden ni movimiento físicamente posible permitiera separar los bloques intactos, perdería fuerza la hipótesis de que se colocaron con su forma actual. Aún habría que investigar el moldeo y otras explicaciones, como el retoque posterior a la colocación."],
 
- "Le dernier bloc · Mesurer les angles · V0.4b": ["The Last Block · Measuring angles · V0.4b", "El último bloque · Medición de ángulos · V0.4b"],
+ "Le dernier bloc · Mesurer les angles": ["The Last Block · Measuring angles", "El último bloque · Medición de ángulos"],
  "Menu principal": ["Main menu", "Menú principal"],
  "Présentation": ["About", "Presentación"],
  "Levage": ["Lifting", "Izaje"],
@@ -618,6 +640,11 @@ const flags=[
  ['Español (Perú)','<path fill="#d91023" d="M0 0h10v20H0zM20 0h10v20H20z"/>']
 ];
 const bindings=[];
+const versionSuffix=document.title.match(/ · V[0-9]+[.][0-9]+[a-z]?$/);
+if(versionSuffix){
+ const titleBase=document.title.slice(0,-versionSuffix[0].length);
+ bindings.push(()=>document.title=tr(titleBase)+versionSuffix[0]);
+}
 const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
  const node=walker.currentNode, value=node.data;

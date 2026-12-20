@@ -1,5 +1,7 @@
 // French source text → British English, Peruvian Spanish. Inline in index.html via build.py.
 const translations={
+ "Historique des versions": ["Version history", "Historial de versiones"],
+ "Premières publications": ["First releases", "Primeras publicaciones"],
  "La démarche · Le dernier bloc": ["Our approach · The Last Block", "El método · El último bloque"],
  "La démarche": ["Our approach", "El método"],
  "Si ces pierres avaient été moulées sur place, pourrait-on démonter le mur ?": ["If these blocks had been cast in place, could we take the wall apart?", "Si estos bloques se hubieran moldeado en el lugar, ¿podríamos desmontar el muro?"],
@@ -22,7 +24,7 @@ const translations={
  "Les 36,35 % dépendent des formes générées et du seuil de 3°. Ils ne donnent aucune probabilité de moulage pour un mur inca. Il faudrait comparer, à angle égal, des murs de complexité voisine dont le procédé de construction est connu, puis vérifier les trajectoires sur des relevés 3D des faces de contact.": ["The 36.35% depends on the shapes generated and the 3° limit. It tells us nothing about the probability that a particular Inca wall was cast. We need to compare walls of similar complexity built by known methods at the same lifting limit, then check paths against 3D surveys of the contact surfaces.", "El 36,35 % depende de las formas generadas y del límite de 3°. No indica la probabilidad de que un muro inca haya sido moldeado. Habría que comparar, con el mismo límite angular, muros de complejidad similar construidos con técnicas conocidas y luego verificar las trayectorias con levantamientos 3D de las superficies de contacto."],
  "Si aucun ordre ni aucun mouvement physiquement possible ne permettait de séparer les blocs intacts, cela fragiliserait l’hypothèse d’une pose de pierres déjà façonnées à leur forme actuelle. Il resterait à examiner le moulage et d’autres explications, comme une retouche après la pose.": ["If no physically possible sequence or movement could separate the intact blocks, that would weaken the idea that they were laid in their present shape. Casting and other explanations, such as reshaping after placement, would still need investigation.", "Si ningún orden ni movimiento físicamente posible permitiera separar los bloques intactos, perdería fuerza la hipótesis de que se colocaron con su forma actual. Aún habría que investigar el moldeo y otras explicaciones, como el retoque posterior a la colocación."],
 
- "Le dernier bloc · Mesurer les angles · V0.4b": ["The Last Block · Measuring angles · V0.4b", "El último bloque · Medición de ángulos · V0.4b"],
+ "Le dernier bloc · Mesurer les angles": ["The Last Block · Measuring angles", "El último bloque · Medición de ángulos"],
  "Menu principal": ["Main menu", "Menú principal"],
  "Présentation": ["About", "Presentación"],
  "Levage": ["Lifting", "Izaje"],
@@ -379,6 +381,11 @@ const flags=[
  ['Español (Perú)','<path fill="#d91023" d="M0 0h10v20H0zM20 0h10v20H20z"/>']
 ];
 const bindings=[];
+const versionSuffix=document.title.match(/ · V[0-9]+[.][0-9]+[a-z]?$/);
+if(versionSuffix){
+ const titleBase=document.title.slice(0,-versionSuffix[0].length);
+ bindings.push(()=>document.title=tr(titleBase)+versionSuffix[0]);
+}
 const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
  const node=walker.currentNode, value=node.data;

@@ -1,4 +1,4 @@
-const cacheName='dernier-bloc-v0.4b-lang-4';
+const cacheName='dernier-bloc-v0.4c';
 const assets=['./demarche.html','./languages.js','./moulage.html','./moulage.js','./','./index.html','./manifest.webmanifest','./manifest.en-GB.webmanifest','./manifest.es-PE.webmanifest','./icon-192.png','./icon-512.png','./plan-1865.jpg','./plan-2008.jpg','./lipa-19bc.jpg',...Array.from({length:10},(_,i)=>'./profils/figure-'+(14+i)+'.jpg')];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
