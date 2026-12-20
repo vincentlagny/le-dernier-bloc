@@ -33,6 +33,11 @@ svg{display:block;width:100%;margin:16px 0}
 article{max-width:74ch;margin:30px auto}
 summary{cursor:pointer;font-weight:bold}
 @media(max-width:600px){.metrics{grid-template-columns:1fr 1fr}.line{grid-template-columns:4.4em 1fr auto 4.65em;font-size:.83rem}button{padding:7px 9px;font-size:.9rem}h1{font-size:2rem}}
+#languages{display:flex;gap:3px;margin-left:auto}
+#languages button{display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:10px}
+#languages button[aria-pressed=true]{background:#154f40}
+#languages svg{box-shadow:0 0 0 1px #0002}
+header>div.row{max-width:100%}
 </style></head>
 <body>
 <header class="row"><a href="./" aria-label="Le dernier bloc, retour au levage"><img src="./icon-192.png" width="46" height="46" alt=""><div><small>Le dernier bloc</small><h1>Moulage</h1></div></a><a href="./">← Levage</a></header>
@@ -72,18 +77,21 @@ summary{cursor:pointer;font-weight:bold}
 <p>Retirer une pierre ne peut que libérer des trajectoires. Si aucun retrait ne reste possible, changer l’ordre ne suffirait donc pas à vider le mur dans ce modèle. Chaque trajet est vérifié en sens inverse pour la repose, y compris en cas de démontage partiel.</p>
 </details>
 </article></main>
+<script src="./languages.js"></script>
 <script>
-const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('fr-FR');
-const pct=(n,total)=>total?(100*n/total).toFixed(2).replace('.',',')+' %':'…';
+const $=id=>document.getElementById(id);
+let fmt=new Intl.NumberFormat(locale),latest,inspected;
+const pct=(n,total)=>total?(100*n/total).toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})+' %':'…';
 for(let n=0;n<=15;n++)$('limit').add(new Option(n+'°',n,n===3,n===3));
 let worker,state='ready',samples,current,cap;
 function bars(limit){
  $('bars').innerHTML=Array.from({length:limit+2},(_,n)=>
- '<div class="line"><span>'+(n>limit?'Restants':n+'°')+'</span><div class="track"><i style="width:0"></i></div><span>0</span><strong>…</strong></div>').join('');
+ '<div class="line"><span>'+(n>limit?tr('Restants'):n+'°')+'</span><div class="track"><i style="width:0"></i></div><span>0</span><strong>…</strong></div>').join('');
 }
 $('limit').onchange=()=>{if(state==='ready')bars(+$('limit').value)};
 bars(3);
 function paint({stats:s,ms}){
+ latest={stats:s,ms};
  const total=s.walls*24;
  for(const [key,n] of Object.entries({walls:s.walls,blocks:total,blocked:s.blocked,speed:Math.round(s.walls*1000/(ms||1))}))$(key).textContent=fmt.format(n);
  $('rate').textContent=pct(s.blocked,s.walls);
@@ -96,39 +104,39 @@ function paint({stats:s,ms}){
 }
 const choices={last:'last',blockedWall:'blocked',success:'success'};
 function inspect(id){
- current=samples[choices[id]];
+ inspected=id;current=samples[choices[id]];
  for(const k in choices){
   $(k).disabled=!samples[choices[k]];
   $(k).setAttribute('aria-pressed',String(k===id));
  }
- $('title').textContent='Mur n° '+fmt.format(current.number)+' · '+cap+'° max.';
+ $('title').textContent=tr('Mur n° ')+fmt.format(current.number)+' · '+cap+'° max.';
  $('wall').innerHTML=current.blocks.map((p,i)=>{
   const stuck=current.left&(1<<i),x=p.map(v=>v[0]),y=p.map(v=>v[1]);
   const mid=a=>(Math.min(...a)+Math.max(...a))/2;
   return '<polygon points="'+p.join(' ')+'" stroke="#fffefa" stroke-width="3" fill="'+(stuck?'#a34722':'#cfe4d6')+'"/><text x="'+mid(x)+'" y="'+(mid(y)+10)+'" text-anchor="middle" font-size="29" fill="'+(stuck?'white':'#163d35')+'">'+(i+1)+'</text>';
  }).join('');
- $('caption').textContent=current.left?(24-current.moves.length)+' blocs restants en brun. En vert, les blocs retirés puis reposés.':'Les 24 blocs ont été retirés puis reposés.';
- $('moves').textContent=current.moves.map(([i,d])=>(i+1)+' ('+(d?d%2?'↗ ':'↖ ':'↑ ')+Math.ceil(d/2)+'°)').join(' · ')||'Aucun retrait possible.';
+ $('caption').textContent=current.left?(24-current.moves.length)+tr(' blocs restants en brun. En vert, les blocs retirés puis reposés.'):tr('Les 24 blocs ont été retirés puis reposés.');
+ $('moves').textContent=current.moves.map(([i,d])=>(i+1)+' ('+(d?d%2?'↗ ':'↖ ':'↑ ')+Math.ceil(d/2)+'°)').join(' · ')||tr('Aucun retrait possible.');
 }
 for(const id in choices)$(id).onclick=()=>inspect(id);
 $('save').onclick=()=>{
  const json=JSON.stringify(Object.fromEntries(current.blocks.map((p,i)=>[i+1,p])));
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
- link.download='mur-'+current.number+'-'+cap+'deg.json';link.click();
+ link.download=({'fr-FR':'mur-','en-GB':'wall-','es-PE':'muro-'})[locale]+current.number+'-'+cap+'deg.json';link.click();
  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
 function controls(next){
  state=next;
- $('status').textContent={running:'Calcul en cours',paused:'En pause',stopped:'Arrêté',error:'Calcul interrompu'}[state];
+ $('status').textContent={running:tr('Calcul en cours'),paused:tr('En pause'),stopped:tr('Arrêté'),error:tr('Calcul interrompu')}[state];
  $('limit').disabled=state==='running'||state==='paused';
  $('start').disabled=state==='running';
- $('start').textContent=state==='paused'?'Reprendre':state==='stopped'?'Nouvelle série':'Démarrer';
+ $('start').textContent=state==='paused'?tr('Reprendre'):state==='stopped'?tr('Nouvelle série'):tr('Démarrer');
  $('pause').disabled=state!=='running';
  $('stop').disabled=state!=='running'&&state!=='paused';
  $('viewer').hidden=state!=='paused'&&state!=='stopped';
 }
-function fail(){worker?.terminate();controls('error');$('hint').textContent='Calcul interrompu. Rechargez la page pour réessayer.'}
+function fail(){worker?.terminate();controls('error');$('hint').textContent=tr('Calcul interrompu. Rechargez la page pour réessayer.')}
 $('start').onclick=()=>{
  const resume=state==='paused';
  if(!resume){
@@ -144,7 +152,7 @@ $('start').onclick=()=>{
   };
  }
  controls('running');
- $('hint').textContent='Série à '+cap+'° maximum. Pause ou Stop affiche le mur courant. Une nouvelle série remet les compteurs à zéro.';
+ updateHint();
  worker.postMessage({command:resume?'resume':'start',limit:cap});
 };
 function halt(command){
@@ -154,4 +162,17 @@ function halt(command){
 $('pause').onclick=()=>halt('paused');
 $('stop').onclick=()=>halt('stopped');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+function updateHint(){
+ $('hint').textContent=tr('Série à ')+cap+tr('° maximum. Pause ou Stop affiche le mur courant. Une nouvelle série remet les compteurs à zéro.');
+}
+window.addEventListener('site-language',()=>{
+ fmt=new Intl.NumberFormat(locale);
+ bars(cap??+$('limit').value);
+ if(latest)paint(latest);
+ if(state==='ready')return;
+ controls(state);
+ if(state==='error'){fail();return}
+ updateHint();
+ if(state==='paused'||state==='stopped')inspect(inspected);
+});
 </script></body></html>

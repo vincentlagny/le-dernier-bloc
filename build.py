@@ -31,5 +31,5 @@ for profile,d in panels:
  n=len(ids)
  options.append(f'<option>{label} · {n} blocs</option>')
  rows.append(f'<tr><th scope="row">{label} · schéma</th><td>{n-len(z)} / {n}</td><td>{result}</td></tr>')
-open('index.html','w').write(open('source.htm').read().replace('PROFILEOPTIONS',''.join(options)).replace('PROFILEROWS',''.join(rows)).replace('PHOTOHERE','data:image/jpeg;base64,'+__import__('base64').b64encode(open('cusco.jpg','rb').read()).decode()).replace('DATAHERE',json.dumps(dat)))
+open('index.html','w').write(open('source.htm').read().replace('LANGUAGEHERE',open('languages.js').read()).replace('PROFILEOPTIONS',''.join(options)).replace('PROFILEROWS',''.join(rows)).replace('PHOTOHERE','data:image/jpeg;base64,'+__import__('base64').b64encode(open('cusco.jpg','rb').read()).decode()).replace('DATAHERE',json.dumps(dat)))
 open('exemple.json','w').write(json.dumps(dat[0]['p']))

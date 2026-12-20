@@ -97,11 +97,17 @@ body{overflow-wrap:anywhere}
 #profileZoom[aria-pressed=true]{background:#154f40;color:white}
 #profiles .credit{font-size:.84rem;color:#49635b}
 @media(max-width:600px){#profiles select{flex-basis:100%}#profileZoom{margin-left:auto}}
+#languages{display:flex;gap:3px;margin-left:auto}
+#languages button{display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:10px}
+#languages button[aria-pressed=true]{background:#154f40}
+#languages svg{box-shadow:0 0 0 1px #0002}
+header>div.row{max-width:100%}
 </style>
 <header><div class="row"><div id="navigation"><button id="logo" aria-label="Menu principal" aria-controls="rubriques" aria-expanded="false"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#154f40"/><path fill="#fff9df" d="M7 39V20L18 17 22 27 19 39ZM22 39L25 28 41 25V39Z"/><path fill="#ebb36d" d="M21 15L32 7 41 11V22L25 25Z"/></svg></button>
 <div id="rubriques" hidden>
 <button data-panel="presentation">Présentation</button>
 <button aria-current="page">Levage</button>
+<button onclick="location.href='./moulage.html'">Moulage</button>
 <button data-panel="installation">Installation sur smartphone</button>
 </div></div><div><small>Atelier de levage · <span style="text-transform:none">V0.4b</span></small><h1>Le dernier bloc</h1></div></div></header>
 <dialog class="info" id="presentation" aria-labelledby="titrePresentation">
@@ -227,12 +233,13 @@ PROFILEROWS</tbody></table></div>
 <details><summary>Relevés, sources et photographie</summary><p>Les trois premières vues proviennent des sections 26 et 27 du premier rempart, <a href="https://veda.wiki/images/2/22/1985_Inca_Quarrying_and_Stonecutting_by_Jean-Pierre_Protzen.pdf#page=22">figure 37</a> de <a href="https://doi.org/10.2307/990027">Jean-Pierre Protzen (1985), p. 181</a>. Le lit 16 à 19 est extrait du grand pan.</p><p><strong>Sacsayhuamán · 40 blocs.</strong> Adaptation de <a href="https://doi.org/10.1016/j.engfailanal.2024.108254">Leonel Lipa, Nicola Tarque, Luca Pelà et José María Goicolea (2024)</a>, <a href="https://upcommons.upc.edu/server/api/core/bitstreams/a7e5c673-7170-4df4-9255-6a1f3063d73e/content#page=11">figure 19, p. 11</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Numéros conservés. Les faces avant ont été redessinées à partir du modèle en perspective, puis redressées selon les dimensions publiées (8,64 m × 4 m). Les joints sont approximatifs. Les limites sont libres dans cette expérience, contrairement aux appuis de l’étude sismique. Les résultats de levage sont les nôtres.</p>
 <a href="./lipa-19bc.jpg" target="_blank" rel="noopener"><img style="width:min(100%,940px)" src="./lipa-19bc.jpg" alt="Agrandir la figure 19b et 19c de Lipa et al. Photographie du mur et modèle numéroté de 1 à 40."></a>
 <p>À gauche, le mur photographié. À droite, le modèle utilisé pour tracer les 40 faces. Repérez la grande pierre 10 et les deux petites pierres 7 et 8 en bas à droite.</p><p>Hatun Rumiyoc, sélection de douze silhouettes visibles. La perspective et le recadrage modifient les résultats. Numérotation locale. <a href="https://commons.wikimedia.org/wiki/File:12-Angled_Stone_(7640968610).jpg">David Stanley, 12-Angled Stone</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p><img src="PHOTOHERE" alt="Pierre aux douze angles à Cusco"></details>
-<details><summary>Ajouter un relevé de façade</summary><p>Charger un fichier JSON associant chaque numéro de pierre à une liste ordonnée de sommets [x,y], axe vertical orienté vers le bas. Utiliser des polygones simples sans recouvrement, avec des arêtes communes exactement superposées.</p><input type="file" id="file" aria-label="Importer un relevé JSON" accept=".json"><button id="save">Exporter le tracé</button><p id="err"></p></details>
+<details><summary>Ajouter un relevé de façade</summary><p>Charger un fichier JSON associant chaque numéro de pierre à une liste ordonnée de sommets [x,y], axe vertical orienté vers le bas. Utiliser des polygones simples sans recouvrement, avec des arêtes communes exactement superposées.</p><button onclick="document.getElementById('file').click()">Importer un relevé JSON</button><input hidden type="file" id="file" aria-label="Importer un relevé JSON" accept=".json"><button id="save">Exporter le tracé</button><p id="err"></p></details>
 <footer>Vincent Lagny · Expérience de levage en deux dimensions</footer>
+<script>LANGUAGEHERE</script>
 <script>
 const data=DATAHERE,$=id=>document.getElementById(id);
 let done=[],D,ids,anim=null,mode=0,gen=0;
-let limit=0,historyAngles=[],available={},nextId;
+let importName,limit=0,historyAngles=[],available={},nextId;
 const label=a=>a===0?'↑ 0°':(a<0?'↖ ':'↗ ')+Math.abs(a)+'°';
 const candidates=(limit)=>[0,...Array.from({length:limit},(_,i)=>[i+1,-1-i]).flat()];
 function blockers(angle){return obstacles(angle,D,ids)}
@@ -294,11 +301,11 @@ function startStudy(){
  if(studied===D&&(worker||results))return showStudy();
  worker?.terminate();studied=D;results=null;
  $('distribution').open=false;$('study').hidden=true;
- $('answer').textContent='Calcul des 16 plafonds depuis le mur intact…';
+ $('answer').textContent=tr('Calcul des 16 plafonds depuis le mur intact…');
  const source='const candidates='+candidates+';\n'+[obstacles,plan,simulate].join('\n')+
   '\nonmessage=({data:{D,ids}})=>postMessage(Array.from({length:16},(_,n)=>simulate(D,ids,n)))';
  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
- function fail(){worker?.terminate();worker=null;$('answer').textContent='Calcul interrompu. Refermez puis rouvrez la rubrique.'}
+ function fail(){worker?.terminate();worker=null;$('answer').textContent=tr('Calcul interrompu. Refermez puis rouvrez la rubrique.')}
  try{
   const job=worker=new Worker(url);
   job.onerror=()=>{if(job===worker)fail()};
@@ -306,7 +313,7 @@ function startStudy(){
    if(job!==worker)return;
    worker.terminate();worker=null;
    if(e.data.includes(null)){
-    $('answer').textContent='Remontage incohérent. Impossible de conclure sur le seuil.';return
+    $('answer').textContent=tr('Remontage incohérent. Impossible de conclure sur le seuil.');return
    }
    results=e.data;showStudy()
   };
@@ -325,16 +332,16 @@ function showStudy(){
  const {total,counts}=results[n],v=counts[0]||0;
  const ceiling=n?'±'+n+'°':'0°';
  $('study').hidden=false;
- $('answer').textContent=t===0?'Tout le mur se démonte à la verticale.':
-  'À la verticale, '+results[0].total+(results[0].total===1?' pierre sort':' pierres sortent')+' sur '+N+'. '+
-  (t<0?'Démontage incomplet jusqu’à ±15° ('+results[15].total+' sur '+N+').':
-  'Dès ±'+t+'°, tout le mur se démonte et se remonte.');
+ $('answer').textContent=t===0?tr('Tout le mur se démonte à la verticale.'):
+  (locale==='es-PE'&&results[0].total===1?'En vertical se retira ':tr('À la verticale, '))+results[0].total+(results[0].total===1?tr(' pierre sort'):tr(' pierres sortent'))+tr(' sur ')+N+'. '+
+  (t<0?tr('Démontage incomplet jusqu’à ±15° (')+results[15].total+tr(' sur ')+N+').':
+  tr('Dès ±')+t+tr('°, tout le mur se démonte et se remonte.'));
  $('degrees').value=ceiling;
- cap.setAttribute('aria-valuetext',n?n+' degrés maximum de chaque côté':'0 degré, verticale');
- $('reading').textContent='À '+ceiling+', '+total+(total===1?' pierre':' pierres')+' sur '+N+(total===1?' peut':' peuvent')+' sortir.';
- const percent=(total?100*v/total:0).toLocaleString('fr-FR',{maximumFractionDigits:1});
- $('ratio').textContent=total?'Retraits verticaux : '+v+' sur '+total+' ('+percent+' %). Retraits inclinés : '+(total-v)+'.':'Aucune pierre retirée.';
- $('reverse').textContent=total?'Remontage vérifié en ordre inverse sur les mêmes trajectoires.':'';
+ cap.setAttribute('aria-valuetext',n?n+tr(' degrés maximum de chaque côté'):tr('0 degré, verticale'));
+ $('reading').textContent=tr('À ')+ceiling+', '+total+(total===1?tr(' pierre'):tr(' pierres'))+tr(' sur ')+N+(total===1?tr(' peut'):tr(' peuvent'))+tr(' sortir.');
+ const percent=(total?100*v/total:0).toLocaleString(locale,{maximumFractionDigits:1});
+ $('ratio').textContent=total?tr('Retraits verticaux : ')+v+tr(' sur ')+total+' ('+percent+tr(' %). Retraits inclinés : ')+(total-v)+'.':tr('Aucune pierre retirée.');
+ $('reverse').textContent=total?tr('Remontage vérifié en ordre inverse sur les mêmes trajectoires.'):'';
  $('distribution').hidden=!total;
  $('bins').innerHTML=candidates(n).filter(a=>counts[a]).map(a=>
   '<div class="bin"><span>'+direction(a)+'</span><i style="width:'+100*counts[a]/total+'%"></i><b>'+counts[a]+'</b></div>').join('');
@@ -358,11 +365,11 @@ function chart(){
   if(i%(w/scale<180?15:w/scale<230?5:w/scale<510?3:1)===0)html+=textAt(x(i),182+16*scale,i+'°')
  }
  if(t>=0)html+='<path stroke="#975526" stroke-width="2" stroke-dasharray="4 4" d="M'+x(t)+' '+(18*scale+3)+'V172"/>'+
-  textAt(Math.min(w-50*scale,Math.max(50*scale,x(t))),17*scale,'Seuil '+t+'°');
+  textAt(Math.min(w-50*scale,Math.max(50*scale,x(t))),17*scale,tr('Seuil ')+t+'°');
  const path=results.map((r,i)=>i?'H'+x(i)+'V'+y(i):'M'+margin+' '+y(0)).join('');
  svg.innerHTML=html+'<path d="'+path+'" stroke="#175945" stroke-width="3" fill="none"/>'+
   '<circle cx="'+x(n)+'" cy="'+y(n)+'" r="6" fill="#ffc16d" stroke="#173d35" stroke-width="2"/>';
- svg.setAttribute('aria-label','Nombre de pierres retirées par plafond. '+results.map((r,i)=>i+' degrés, '+r.total).join('. '))
+ svg.setAttribute('aria-label',tr('Nombre de pierres retirées par plafond. ')+results.map((r,i)=>i+tr(' degrés, ')+r.total).join('. '))
 }
 new ResizeObserver(chart).observe($('chart'));
 
@@ -372,7 +379,7 @@ document.querySelectorAll('#angles button').forEach(btn=>btn.onclick=()=>{
  const cut=historyAngles.findIndex(a=>Math.abs(a)>limit);
  if(cut>=0){done.length=cut;historyAngles.length=cut}
  document.querySelectorAll('#angles button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
- draw();if(cut>=0)$('msg').textContent='Retour au dernier retrait compatible avec cette limite. '+$('msg').textContent
+ draw();if(cut>=0)$('msg').textContent=tr('Retour au dernier retrait compatible avec cette limite. ')+$('msg').textContent
 });
 let selected,probe=0,frame,zoom=1,center;
 const wall=$('wall'),rad=a=>Math.tan(a*Math.PI/180);
@@ -460,25 +467,25 @@ function inspect(i,left,a){
  }
  return {hits,first,solution}
 }
-const direction=a=>a?Math.abs(a)+'° à '+(a>0?'droite':'gauche'):'0° · verticale';
+const direction=a=>a?Math.abs(a)+tr(a>0?'° à droite':'° à gauche'):tr('0° · verticale');
 function render(left,free){
  const i=selected,{hits,first,solution}=i?inspect(i,left,probe):{hits:[],first:[]};
  const blocked=!!hits.length,out=Math.abs(probe)>limit;
- $('title').textContent=i?'Bloc '+i:left.length?'Touchez une pierre':'Mur démonté';
- $('status').textContent=i?blocked?'Bloqué':'Libre':'';
+ $('title').textContent=i?tr('Bloc ')+i:left.length?tr('Touchez une pierre'):tr('Mur démonté');
+ $('status').textContent=i?blocked?tr('Bloqué'):tr('Libre'):'';
  $('status').style.cssText=blocked?'background:#fae3d8;color:#96391f':'background:#e2eee5';
- $('why').textContent=!i?(left.length?'Sélectionnez un bloc pour observer son trajet.':'Utilisez Remonter pour vérifier le trajet inverse.'):
- blocked?'Le bloc '+i+' bute '+(first[0].d<1e-6?'dès le départ':'en montant')+' contre '+(first.length>1?'les blocs ':'le bloc ')+first.map(p=>p.j).join(', ')+'.'+(hits.length>first.length?' Plus loin sur le trajet théorique, '+hits.slice(first.length).map(p=>p.j).join(', ')+'.':''):
- 'Aucun obstacle sur cette trajectoire.'+(out?' Cet angle dépasse la limite choisie.':'');
- if(i===20&&D===data[1]&&solution===2&&probe===0)$('why').textContent+=' Le joint de gauche avance de 2 unités sur 72 vers le haut. À 1°, le décalage de 1,26 reste insuffisant.';
+ $('why').textContent=!i?(left.length?tr('Sélectionnez un bloc pour observer son trajet.'):tr('Utilisez Remonter pour vérifier le trajet inverse.')):
+ blocked?tr('Le bloc ')+i+tr(' bute ')+(first[0].d<1e-6?tr('dès le départ'):tr('en montant'))+tr(' contre ')+(first.length>1?tr('les blocs '):tr('le bloc '))+first.map(p=>p.j).join(', ')+'.'+(hits.length>first.length?tr(' Plus loin sur le trajet théorique, ')+hits.slice(first.length).map(p=>p.j).join(', ')+'.':''):
+ tr('Aucun obstacle sur cette trajectoire.')+(out?tr(' Cet angle dépasse la limite choisie.'):'');
+ if(i===20&&D===data[1]&&solution===2&&probe===0)$('why').textContent+=tr(' Le joint de gauche avance de 2 unités sur 72 vers le haut. À 1°, le décalage de 1,26 reste insuffisant.');
  $('angle').setAttribute('aria-valuetext',direction(probe));$('angle').value=probe;$('angleLabel').textContent=direction(probe);
  for(const id of ['angle','zero','clear','focus'])$(id).disabled=!i||!!mode;
- $('try').textContent=!i?'Angles testés par pas de 1°':solution===undefined?'Aucun passage de −15° à +15° par pas de 1°.':
- 'Plus petit angle libre testé · '+direction(solution)+(probe!==solution?'  → Essayer':'');
+ $('try').textContent=!i?tr('Angles testés par pas de 1°'):solution===undefined?tr('Aucun passage de −15° à +15° par pas de 1°.'):
+ tr('Plus petit angle libre testé · ')+direction(solution)+(probe!==solution?tr('  → Essayer'):'');
  $('try').disabled=solution===undefined||solution===probe||!!mode;
  $('try').onclick=()=>{if(!anim){probe=solution;draw();if(innerWidth<650)$('stage').scrollIntoView({block:'start'})}};
  $('lift').disabled=!i||blocked||!!mode;
- $('lift').textContent=!i?'Lever la sélection':blocked?'Trajectoire bloquée':out?'Autoriser ±'+(Math.abs(probe)<=5?5:15)+'°':'Lever le bloc '+i+' ↑';
+ $('lift').textContent=!i?tr('Lever la sélection'):blocked?tr('Trajectoire bloquée'):out?tr('Autoriser ±')+(Math.abs(probe)<=5?5:15)+'°':tr('Lever le bloc ')+i+' ↑';
  $('lift').onclick=()=>{if(anim)return;if(out)document.querySelector('[data-limit="'+(Math.abs(probe)<=5?5:15)+'"]').click();else take(i,false,probe)};
  const size=frame.w*(D.profile?.029:ids.length>12?.017:.033),unit=frame.w/1000;
  let html='<defs><pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#bb5035"/><path d="M0 0V9" stroke="#923726" stroke-width="3"/></pattern></defs>';
@@ -487,7 +494,7 @@ function render(left,free){
   const fill=gone?'#e4e3db':active?'#e8ae54':bad?'url(#stripe)':free.includes(n)?(available[n]?'#235e92':'#15634e'):'#cfc5b2';
   let {x,y}=bounds(n);if(D.profile?.labels[n])[x,y]=D.profile.labels[n];
   if(D===data[1]){if(n===3)y+=30;if(n===21)x-=10}if(D===data[4]&&n===9)y-=15;
-  html+='<g id="b'+n+'" '+(gone?'':'role="button" tabindex="0" aria-label="Bloc '+n+'" data-id="'+n+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStone('+n+')}"')+'><polygon stroke="#fffefa" stroke-width="'+2*unit+'" points="'+D.p[n].join(' ')+'" fill="'+fill+'"/><text x="'+x+'" y="'+y+'" font-size="'+size+'" dominant-baseline="central" text-anchor="middle" fill="'+(gone?'#a1a39b':active||(!bad&&!free.includes(n))?'#213629':'white')+'">'+n+'</text></g>'
+  html+='<g id="b'+n+'" '+(gone?'':'role="button" tabindex="0" aria-label="'+tr('Bloc ')+n+'" data-id="'+n+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStone('+n+')}"')+'><polygon stroke="#fffefa" stroke-width="'+2*unit+'" points="'+D.p[n].join(' ')+'" fill="'+fill+'"/><text x="'+x+'" y="'+y+'" font-size="'+size+'" dominant-baseline="central" text-anchor="middle" fill="'+(gone?'#a1a39b':active||(!bad&&!free.includes(n))?'#213629':'white')+'">'+n+'</text></g>'
  }
  if(i){
   const {x,y}=bounds(i),k=rad(probe),len=Math.max(size*2,y-frame.t+frame.h*.1),end=x+k*len;
@@ -510,25 +517,25 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWo
 const importIndex=data.length;
 function init(){gen++;mode=0;anim?.cancel();anim=null;done=[];historyAngles=[];D=data[$('sel').selectedIndex];
 $('fragment').hidden=!D.profile;
-$('zone').textContent=D.profile?.zone||'';
+$('zone').textContent=tr(D.profile?.zone||'');
 ids=Object.keys(D.p).map(Number);let pts=Object.values(D.p).flat(),x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;frame={l,t,w,h}; selected=ids.includes(20)&&$('sel').selectedIndex===1?20:ids.find(i=>D.b[i].length)||ids[0];probe=0;fit();draw();if(measure.open)startStudy()}
 function draw(){
  let left=ids.filter(i=>!done.includes(i));choices(left);
  let free=left.filter(i=>available[i]!==undefined);
  if(mode===1&&!free.length||mode===-1&&!done.length)mode=0;
  render(left,free);
-$('num').textContent=done.length+' / '+ids.length+' blocs retirés';$('fill').style.width=100*done.length/ids.length+'%';$('hist').innerHTML=done.length?'Retraits &nbsp; '+done.map((i,j)=>historyAngles[j]?'<b>'+i+' '+label(historyAngles[j])+'</b>':i).join(' · '):'';
+$('num').textContent=done.length+' / '+ids.length+tr(' blocs retirés');$('fill').style.width=100*done.length/ids.length+'%';$('hist').innerHTML=done.length?tr('Retraits &nbsp; ')+done.map((i,j)=>historyAngles[j]?'<b>'+i+' '+label(historyAngles[j])+'</b>':i).join(' · '):'';
 const oblique=historyAngles.filter(Boolean).length;
-$('history').hidden=!done.length;$('trail').textContent=done.length?(done.length-oblique)+' à la verticale · '+oblique+' en diagonale · max. '+Math.max(0,...historyAngles.map(Math.abs))+'°':'';
-$('msg').textContent=!left.length?'Démontage terminé. Vous pouvez rejouer la pose.':free.length?'Blocs libres   '+free.map(i=>i+(available[i]?' '+label(available[i]):'')).join('  ·  '):'Aucun retrait possible aux angles testés.'+(limit<15?' Essayez le mode '+(limit?'oblique.':'accompagné.'):'');
-$('note').textContent=(D.profile?'E. Pumaccahua Rocca (2018), fig. '+D.profile.figure+' · Schéma du fragment. ':D===data[3]?'Lipa et al. (2024), fig. 19c · Perspective corrigée approximativement. Les angles dépendent du tracé. ':D===data[4]?'Tracé photographique non rectifié. ':D===data[importIndex]?'Import local. ':'Relevé de façade de Protzen, figure 37. ')+(!limit&&D.count!==undefined?'Nombre d’ordres complets sur ce tracé : '+BigInt(D.count).toLocaleString('fr-FR')+'.':'')+(limit?'Angles testés par pas de 1°. ':'');
-$('auto').textContent=mode?'Ⅱ Pause':'▷ Démonter';$('auto').disabled=!mode&&!free.length;$('step').disabled=!free.length||!!mode;$('undo').disabled=$('back').disabled=!done.length||!!mode}
+$('history').hidden=!done.length;$('trail').textContent=done.length?(done.length-oblique)+tr(' à la verticale · ')+oblique+tr(' en diagonale · max. ')+Math.max(0,...historyAngles.map(Math.abs))+'°':'';
+$('msg').textContent=!left.length?tr('Démontage terminé. Vous pouvez rejouer la pose.'):free.length?tr('Blocs libres   ')+free.map(i=>i+(available[i]?' '+label(available[i]):'')).join('  ·  '):tr('Aucun retrait possible aux angles testés.')+(limit<15?tr(' Essayez le mode ')+(limit?tr('oblique.'):tr('accompagné.')):'');
+$('note').textContent=(D.profile?'E. Pumaccahua Rocca (2018), fig. '+D.profile.figure+tr(' · Schéma du fragment. '):D===data[3]?tr('Lipa et al. (2024), fig. 19c · Perspective corrigée approximativement. Les angles dépendent du tracé. '):D===data[4]?tr('Tracé photographique non rectifié. '):D===data[importIndex]?tr('Import local. '):tr('Relevé de façade de Protzen, figure 37. '))+(!limit&&D.count!==undefined?tr('Nombre d’ordres complets sur ce tracé : ')+BigInt(D.count).toLocaleString(locale)+'.':'')+(limit?tr('Angles testés par pas de 1°. '):'');
+$('auto').textContent=mode?tr('Ⅱ Pause'):tr('▷ Démonter');$('auto').disabled=!mode&&!free.length;$('step').disabled=!free.length||!!mode;$('undo').disabled=$('back').disabled=!done.length||!!mode}
 async function take(i,rev=false,angle=available[i]){
  if(anim||i===undefined||(!rev&&done.includes(i)))return;
  if(!rev&&available[i]===undefined)return;
  const token=gen,a=rev?historyAngles.at(-1):angle,el=$('b'+i);
  if(blockers(a)[i].some(j=>!done.includes(j))){
-  mode=0;draw();$('msg').textContent='Trajectoire incohérente. Mouvement interrompu.';return
+  mode=0;draw();$('msg').textContent=tr('Trajectoire incohérente. Mouvement interrompu.');return
  }
  el.parentNode.appendChild(el);
  el.querySelector('polygon').setAttribute('fill',a?'#235e92':'#15634e');
@@ -538,7 +545,7 @@ async function take(i,rev=false,angle=available[i]){
  const r=el.getBoundingClientRect();
  const dy=($('wall').getBoundingClientRect().top-r.bottom-10)/el.getScreenCTM().d,dx=-dy*Math.tan(a*Math.PI/180);
  const frames=[{transform:'translate(0px,0px)'},{transform:'translate('+dx+'px,'+dy+'px)'}];
- $('msg').textContent=(rev?'Pose':'Levage')+' du bloc '+i+'   '+label(rev?-a:a).replace('↑',rev?'↓':'↑').replace('↖',rev?'↙':'↖').replace('↗',rev?'↘':'↗');
+ $('msg').textContent=(rev?tr('Pose'):tr('Levage'))+tr(' du bloc ')+i+'   '+label(rev?-a:a).replace('↑',rev?'↓':'↑').replace('↖',rev?'↙':'↖').replace('↗',rev?'↘':'↗');
  anim=el.animate(rev?frames.reverse():frames,{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:+$('speed').value,easing:'ease-in-out',fill:'forwards'});
  try{await anim.finished}catch{return}
  if(gen!==token)return;
@@ -547,7 +554,7 @@ async function take(i,rev=false,angle=available[i]){
  draw();if(mode)advance()
 }
 function advance(){if(mode===-1)take(done.at(-1),true);else take(nextId)}
-$('auto').onclick=()=>{if(mode){mode=0;$('auto').textContent='Fin du geste…';return}if(!anim){mode=1;draw();advance()}};
+$('auto').onclick=()=>{if(mode){mode=0;$('auto').textContent=tr('Fin du geste…');return}if(!anim){mode=1;draw();advance()}};
 $('step').onclick=advance;$('undo').onclick=()=>take(done.at(-1),true);$('back').onclick=()=>{if(!anim){mode=-1;draw();advance()}};$('reset').onclick=init;$('sel').onchange=init;$('sel').selectedIndex=1;init();
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D.p)],{type:'application/json'}));a.download='facade.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('file').onchange=async e=>{try{
@@ -558,7 +565,7 @@ n+=q.length;if(n>2200)throw Error();edges[k]=[];b[k]=[];
 q.forEach(([x,y],i)=>{let [u,v]=q[(i+1)%q.length];if(u!==x)edges[k].push([Math.min(x,u),Math.max(x,u),x,y,(v-y)/(u-x)])});if(!edges[k].length)throw Error()}
 for(let i of ks)for(let j of ks)if(i!==j&&edges[i].some(([l,r,x,y,m])=>edges[j].some(([L,R,X,Y,M])=>{let u=Math.max(l,L),v=Math.min(r,R);return v-u>1e-7&&[u,v].some(z=>y+m*(z-x)-Y-M*(z-X)>1e-6)})))b[i].push(+j);
 let order=[];while(true){let i=ks.map(Number).find(i=>!order.includes(i)&&b[i].every(j=>order.includes(j)));if(!i)break;order.push(i)}
-data[importIndex]={p,b,order};$('sel').options[importIndex]=new Option('Import · '+file.name);$('sel').selectedIndex=importIndex;init();$('err').textContent='Tracé chargé. Vérifiez visuellement les contours.'}catch{$('err').textContent='Fichier invalide ou trop grand. Limites de 150 blocs et 2 200 sommets.'}e.target.value=''}
+importName=file.name;data[importIndex]={p,b,order};$('sel').options[importIndex]=new Option(tr('Import · ')+file.name);$('sel').selectedIndex=importIndex;init();$('err').textContent=tr('Tracé chargé. Vérifiez visuellement les contours.')}catch{$('err').textContent=tr('Fichier invalide ou trop grand. Limites de 150 blocs et 2 200 sommets.')}e.target.value=''}
 // Galerie documentaire indépendante de la simulation.
 {
  const choice=$('profileChoice'), frame=$('profileFrame'), zoomButton=$('profileZoom');
@@ -577,19 +584,19 @@ data[importIndex]={p,b,order};$('sel').options[importIndex]=new Option('Import �
  function magnify(on){
   frame.classList.toggle('expanded',on);
   zoomButton.setAttribute('aria-pressed',String(on));
-  zoomButton.textContent=on?'Vue entière':'Agrandir';
+  zoomButton.textContent=on?tr('Vue entière'):tr('Agrandir');
   frame.scrollTo(0,0);
  }
  function showProfile(){
   const n=Number(choice.value), label=choice.selectedOptions[0].textContent;
   magnify(false);
   $('profilePhoto').src='./profils/figure-'+n+'.jpg';
-  $('profilePhoto').alt=label+' de Sacsayhuamán. '+notes[n];
+  $('profilePhoto').alt=label+tr(' de Sacsayhuamán. ')+tr(notes[n]);
   $('profileIndex').textContent=(choice.selectedIndex+1)+' / '+choice.length;
   $('profileLabel').textContent=label+' · Fig. '+n+'.';
   const model=data.find(d=>d.profile?.figure===n);
-  $('profileReading').textContent=notes[n]+' Fragment simulé · '+model.profile.zone;
-  $('runProfile').textContent=model===D?'Revenir à la simulation':'Simuler ce tronçon · '+Object.keys(model.p).length+' blocs';
+  $('profileReading').textContent=tr(notes[n])+tr(' Fragment simulé · ')+tr(model.profile.zone);
+  $('runProfile').textContent=model===D?tr('Revenir à la simulation'):tr('Simuler ce tronçon · ')+Object.keys(model.p).length+tr(' blocs');
   $('profileSource').href='https://repositorio.unsaac.edu.pe/server/api/core/bitstreams/1fb9cd81-b5cf-41dc-b453-fd56a6f5ef71/content#page='+(n<17?69:n<21?70:71);
  }
  function cycle(step){
@@ -619,6 +626,18 @@ data[importIndex]={p,b,order};$('sel').options[importIndex]=new Option('Import �
  $('profilePrev').onclick=()=>cycle(-1);
  $('profileNext').onclick=()=>cycle(1);
  zoomButton.onclick=()=>magnify(!frame.classList.contains('expanded'));
+ window.addEventListener('site-language',()=>{
+  $('zone').textContent=tr(D.profile?.zone||'');
+  if(!anim)draw();
+  showStudy();
+  showProfile();
+  if(data[importIndex])$('sel').options[importIndex].textContent=tr('Import · ')+importName;
+  for(const id of ['err','answer']){
+   const el=$(id);
+   const key=Object.keys(translations).find(k=>k===el.textContent||translations[k].includes(el.textContent));
+   if(key)el.textContent=tr(key);
+  }
+ });
  showProfile();
 }
 // Navigation sans réinitialiser le relevé.
